@@ -20,13 +20,16 @@
 </head>
 <body class="text-gray-800">
 
-<!-- ============= Wireframe top selector ============= -->
-<div class="bg-gray-900 text-white px-6 py-3 flex items-center justify-between sticky top-0 z-40 shadow-lg">
+<!-- ============= Wireframe top selector (REVIEW TOOL — NOT PART OF PRODUCT UI) ============= -->
+<div class="bg-gray-900 text-white px-6 py-3 flex items-center justify-between sticky top-0 z-40 shadow-lg" style="border-bottom: 3px dashed #fbbf24;">
   <div class="flex items-center gap-3">
     <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center font-bold">S</div>
     <div>
-      <div class="font-semibold text-sm">Sancho AccountingAI — Wireframe v1</div>
-      <div class="text-xs text-gray-400">B2B 垂直 AI SaaS · 中小企業會計自動化模組</div>
+      <div class="font-semibold text-sm flex items-center gap-2">
+        Sancho AccountingAI — Wireframe
+        <span class="bg-yellow-400 text-gray-900 text-[10px] px-1.5 py-0.5 rounded font-bold">👁 REVIEW TOOL</span>
+      </div>
+      <div class="text-xs text-gray-400">⚠ 此黑色頂列僅為 review 用的「頁面快速切換器」，上線後不會出現在實際產品中。產品內導覽請看下方左側欄。</div>
     </div>
   </div>
   <div class="flex gap-1 text-xs flex-wrap">
@@ -34,11 +37,15 @@
     <button onclick="showScreen('dashboard')" id="tab-dashboard" class="px-2.5 py-1.5 rounded hover:bg-gray-700">② Dashboard</button>
     <button onclick="showScreen('invoice')" id="tab-invoice" class="px-2.5 py-1.5 rounded hover:bg-gray-700">③ 發票 OCR</button>
     <button onclick="showScreen('voucher')" id="tab-voucher" class="px-2.5 py-1.5 rounded hover:bg-gray-700">④ 傳票</button>
-    <button onclick="showScreen('report')" id="tab-report" class="px-2.5 py-1.5 rounded hover:bg-gray-700">⑤ 報表</button>
-    <button onclick="showScreen('settings')" id="tab-settings" class="px-2.5 py-1.5 rounded hover:bg-gray-700">⑥ 設定</button>
-    <button onclick="showScreen('ai')" id="tab-ai" class="px-2.5 py-1.5 rounded hover:bg-gray-700">⑦ AI 助手</button>
+    <button onclick="showScreen('ar')" id="tab-ar" class="px-2.5 py-1.5 rounded hover:bg-gray-700">⑤ 應收</button>
+    <button onclick="showScreen('ap')" id="tab-ap" class="px-2.5 py-1.5 rounded hover:bg-gray-700">⑥ 應付</button>
+    <button onclick="showScreen('bank')" id="tab-bank" class="px-2.5 py-1.5 rounded hover:bg-gray-700">⑦ 銀行對帳</button>
+    <button onclick="showScreen('report')" id="tab-report" class="px-2.5 py-1.5 rounded hover:bg-gray-700">⑧ 報表</button>
+    <button onclick="showScreen('settings')" id="tab-settings" class="px-2.5 py-1.5 rounded hover:bg-gray-700">⑨ 設定</button>
+    <button onclick="showScreen('ai')" id="tab-ai" class="px-2.5 py-1.5 rounded hover:bg-gray-700">⑩ AI 助手</button>
+    <button onclick="showScreen('mobile')" id="tab-mobile" class="px-2.5 py-1.5 rounded hover:bg-gray-700">⑪ 📱 Mobile 報銷</button>
   </div>
-  <div class="text-xs text-gray-400">v1.1 · 2026-05-13</div>
+  <div class="text-xs text-gray-400">v1.2 · 2026-05-13</div>
 </div>
 
 <!-- ===================== Screen 1: Login + Multi-Company ===================== -->
@@ -174,12 +181,13 @@
       <nav class="mt-4 space-y-1 text-sm">
         <div class="px-3 py-2 rounded bg-blue-50 text-blue-700 font-medium flex items-center gap-2">📊 儀表板</div>
         <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer flex items-center gap-2" onclick="showScreen('invoice')">🧾 發票管理 <span class="ml-auto bg-red-500 text-white text-xs rounded-full px-1.5">12</span></div>
-        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer flex items-center gap-2">📒 傳票管理 <span class="ml-auto bg-orange-500 text-white text-xs rounded-full px-1.5">5</span></div>
-        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer flex items-center gap-2">💰 應收帳款</div>
-        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer flex items-center gap-2">💳 應付帳款</div>
-        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer flex items-center gap-2">📈 財務報表</div>
+        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer flex items-center gap-2" onclick="showScreen('voucher')">📒 傳票管理 <span class="ml-auto bg-orange-500 text-white text-xs rounded-full px-1.5">5</span></div>
+        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer flex items-center gap-2" onclick="showScreen('ar')">💰 應收帳款</div>
+        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer flex items-center gap-2" onclick="showScreen('ap')">💳 應付帳款</div>
+        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer flex items-center gap-2" onclick="showScreen('bank')">🏦 銀行對帳</div>
+        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer flex items-center gap-2" onclick="showScreen('report')">📈 財務報表</div>
         <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer flex items-center gap-2" onclick="showScreen('ai')">✨ AI 助手 <span class="ai-pill text-xs rounded px-1.5 ml-auto">NEW</span></div>
-        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer flex items-center gap-2">⚙️ 設定</div>
+        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer flex items-center gap-2" onclick="showScreen('settings')">⚙️ 設定</div>
       </nav>
 
       <div class="absolute bottom-3 left-3 w-52 border border-blue-200 bg-blue-50 rounded p-2 text-xs">
@@ -417,12 +425,13 @@
       <nav class="mt-4 space-y-1 text-sm">
         <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer" onclick="showScreen('dashboard')">📊 儀表板</div>
         <div class="px-3 py-2 rounded bg-blue-50 text-blue-700 font-medium">🧾 發票管理</div>
-        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer">📒 傳票管理</div>
-        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer">💰 應收帳款</div>
-        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer">💳 應付帳款</div>
-        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer">📈 財務報表</div>
+        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer" onclick="showScreen('voucher')">📒 傳票管理</div>
+        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer" onclick="showScreen('ar')">💰 應收帳款</div>
+        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer" onclick="showScreen('ap')">💳 應付帳款</div>
+        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer" onclick="showScreen('bank')">🏦 銀行對帳</div>
+        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer" onclick="showScreen('report')">📈 財務報表</div>
         <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer" onclick="showScreen('ai')">✨ AI 助手</div>
-        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer">⚙️ 設定</div>
+        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer" onclick="showScreen('settings')">⚙️ 設定</div>
       </nav>
     </aside>
 
@@ -714,12 +723,13 @@
       <nav class="mt-4 space-y-1 text-sm">
         <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer" onclick="showScreen('dashboard')">📊 儀表板</div>
         <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer" onclick="showScreen('invoice')">🧾 發票管理</div>
-        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer">📒 傳票管理</div>
-        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer">💰 應收帳款</div>
-        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer">💳 應付帳款</div>
-        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer">📈 財務報表</div>
+        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer" onclick="showScreen('voucher')">📒 傳票管理</div>
+        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer" onclick="showScreen('ar')">💰 應收帳款</div>
+        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer" onclick="showScreen('ap')">💳 應付帳款</div>
+        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer" onclick="showScreen('bank')">🏦 銀行對帳</div>
+        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer" onclick="showScreen('report')">📈 財務報表</div>
         <div class="px-3 py-2 rounded bg-blue-50 text-blue-700 font-medium">✨ AI 助手</div>
-        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer">⚙️ 設定</div>
+        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer" onclick="showScreen('settings')">⚙️ 設定</div>
       </nav>
     </aside>
 
@@ -972,8 +982,9 @@
         <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer" onclick="showScreen('dashboard')">📊 儀表板</div>
         <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer" onclick="showScreen('invoice')">🧾 發票管理</div>
         <div class="px-3 py-2 rounded bg-blue-50 text-blue-700 font-medium">📒 傳票管理</div>
-        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer">💰 應收帳款</div>
-        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer">💳 應付帳款</div>
+        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer" onclick="showScreen('ar')">💰 應收帳款</div>
+        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer" onclick="showScreen('ap')">💳 應付帳款</div>
+        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer" onclick="showScreen('bank')">🏦 銀行對帳</div>
         <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer" onclick="showScreen('report')">📈 財務報表</div>
         <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer" onclick="showScreen('ai')">✨ AI 助手</div>
         <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer" onclick="showScreen('settings')">⚙️ 設定</div>
@@ -1367,8 +1378,9 @@
         <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer" onclick="showScreen('dashboard')">📊 儀表板</div>
         <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer" onclick="showScreen('invoice')">🧾 發票管理</div>
         <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer" onclick="showScreen('voucher')">📒 傳票管理</div>
-        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer">💰 應收帳款</div>
-        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer">💳 應付帳款</div>
+        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer" onclick="showScreen('ar')">💰 應收帳款</div>
+        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer" onclick="showScreen('ap')">💳 應付帳款</div>
+        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer" onclick="showScreen('bank')">🏦 銀行對帳</div>
         <div class="px-3 py-2 rounded bg-blue-50 text-blue-700 font-medium">📈 財務報表</div>
         <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer" onclick="showScreen('ai')">✨ AI 助手</div>
         <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer" onclick="showScreen('settings')">⚙️ 設定</div>
@@ -1670,8 +1682,9 @@
         <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer" onclick="showScreen('dashboard')">📊 儀表板</div>
         <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer" onclick="showScreen('invoice')">🧾 發票管理</div>
         <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer" onclick="showScreen('voucher')">📒 傳票管理</div>
-        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer">💰 應收帳款</div>
-        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer">💳 應付帳款</div>
+        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer" onclick="showScreen('ar')">💰 應收帳款</div>
+        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer" onclick="showScreen('ap')">💳 應付帳款</div>
+        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer" onclick="showScreen('bank')">🏦 銀行對帳</div>
         <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer" onclick="showScreen('report')">📈 財務報表</div>
         <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer" onclick="showScreen('ai')">✨ AI 助手</div>
         <div class="px-3 py-2 rounded bg-blue-50 text-blue-700 font-medium">⚙️ 設定</div>
@@ -1989,6 +2002,1112 @@
   </div>
 </section>
 
+<!-- ===================== Screen 8: Accounts Receivable (AR) ===================== -->
+<section id="screen-ar" class="screen">
+  <div class="flex min-h-[800px]">
+
+    <!-- Sidebar -->
+    <aside class="w-56 bg-white border-r border-gray-200 p-3">
+      <div class="px-2 py-3">
+        <button class="w-full flex items-center justify-between gap-2 bg-gray-100 rounded-md px-2 py-1.5">
+          <div class="flex items-center gap-2"><div class="w-6 h-6 rounded bg-blue-600 text-white text-xs flex items-center justify-center font-bold">燁</div><div class="text-sm font-medium">燁達科技 / 2026</div></div>
+          <span class="text-gray-400">▾</span>
+        </button>
+      </div>
+      <nav class="mt-4 space-y-1 text-sm">
+        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer" onclick="showScreen('dashboard')">📊 儀表板</div>
+        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer" onclick="showScreen('invoice')">🧾 發票管理</div>
+        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer" onclick="showScreen('voucher')">📒 傳票管理</div>
+        <div class="px-3 py-2 rounded bg-blue-50 text-blue-700 font-medium">💰 應收帳款</div>
+        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer" onclick="showScreen('ap')">💳 應付帳款</div>
+        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer" onclick="showScreen('bank')">🏦 銀行對帳</div>
+        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer" onclick="showScreen('report')">📈 財務報表</div>
+        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer" onclick="showScreen('ai')">✨ AI 助手</div>
+        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer" onclick="showScreen('settings')">⚙️ 設定</div>
+      </nav>
+    </aside>
+
+    <!-- Main -->
+    <main class="flex-1 p-6 bg-gray-50">
+
+      <!-- Top -->
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <div class="text-2xl font-bold">應收帳款</div>
+          <div class="text-sm text-gray-500">2026 年 5 月 · 共 86 筆未沖銷應收</div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button class="border border-gray-300 bg-white px-3 py-1.5 rounded text-sm">⇣ 匯出</button>
+          <button class="border border-gray-300 bg-white px-3 py-1.5 rounded text-sm">📧 批次寄對帳單</button>
+          <button class="bg-blue-600 text-white px-3 py-1.5 rounded text-sm">＋ 登錄收款</button>
+        </div>
+      </div>
+
+      <!-- KPI cards -->
+      <div class="grid grid-cols-4 gap-3 mb-4">
+        <div class="bg-white border border-gray-200 rounded-lg p-4">
+          <div class="text-xs text-gray-500">應收總額</div>
+          <div class="text-2xl font-bold mt-0.5">$ 2,840,250</div>
+          <div class="text-xs text-gray-500 mt-1">86 筆 · 32 家客戶</div>
+        </div>
+        <div class="bg-white border border-red-200 rounded-lg p-4">
+          <div class="text-xs text-red-600">逾期金額</div>
+          <div class="text-2xl font-bold mt-0.5 text-red-600">$ 420,000</div>
+          <div class="text-xs text-gray-500 mt-1">3 筆 · 占比 14.8%</div>
+        </div>
+        <div class="bg-white border border-gray-200 rounded-lg p-4">
+          <div class="text-xs text-gray-500">本月已收</div>
+          <div class="text-2xl font-bold mt-0.5 text-green-600">$ 1,920,500</div>
+          <div class="text-xs text-gray-500 mt-1">↑ 18% vs 上月</div>
+        </div>
+        <div class="bg-white border border-gray-200 rounded-lg p-4">
+          <div class="text-xs text-gray-500">平均收款天數 (DSO)</div>
+          <div class="text-2xl font-bold mt-0.5">42 天</div>
+          <div class="text-xs text-orange-600 mt-1">略高於目標 30 天</div>
+        </div>
+      </div>
+
+      <!-- Sub tabs -->
+      <div class="flex gap-1 mb-4 text-sm border-b border-gray-200">
+        <div class="px-4 py-2 border-b-2 border-blue-600 text-blue-700 font-medium">應收明細</div>
+        <div class="px-4 py-2 text-gray-500 hover:text-gray-800 cursor-pointer">帳齡分析</div>
+        <div class="px-4 py-2 text-gray-500 hover:text-gray-800 cursor-pointer">客戶總覽</div>
+        <div class="px-4 py-2 text-gray-500 hover:text-gray-800 cursor-pointer">收款歷史</div>
+      </div>
+
+      <!-- Aging summary bar -->
+      <div class="bg-white border border-gray-200 rounded-lg p-4 mb-4">
+        <div class="flex items-center justify-between mb-2">
+          <div class="font-semibold text-sm">帳齡分布</div>
+          <div class="text-xs text-gray-500">點任一桶可篩選下方清單</div>
+        </div>
+        <div class="grid grid-cols-5 gap-2 text-xs">
+          <div class="border-2 border-green-200 bg-green-50 rounded p-2 cursor-pointer">
+            <div class="text-gray-600">未到期</div>
+            <div class="font-bold text-base mt-1">$ 1,650,250</div>
+            <div class="text-gray-500 mt-0.5">58 筆</div>
+          </div>
+          <div class="border-2 border-yellow-200 bg-yellow-50 rounded p-2 cursor-pointer">
+            <div class="text-gray-600">0-30 天</div>
+            <div class="font-bold text-base mt-1">$ 580,000</div>
+            <div class="text-gray-500 mt-0.5">18 筆</div>
+          </div>
+          <div class="border-2 border-orange-200 bg-orange-50 rounded p-2 cursor-pointer">
+            <div class="text-gray-600">31-60 天</div>
+            <div class="font-bold text-base mt-1">$ 190,000</div>
+            <div class="text-gray-500 mt-0.5">7 筆</div>
+          </div>
+          <div class="border-2 border-red-200 bg-red-50 rounded p-2 cursor-pointer">
+            <div class="text-gray-600">61-90 天</div>
+            <div class="font-bold text-base mt-1">$ 220,000</div>
+            <div class="text-gray-500 mt-0.5">3 筆</div>
+          </div>
+          <div class="border-2 border-red-400 bg-red-100 rounded p-2 cursor-pointer">
+            <div class="text-red-700 font-medium">90+ 天</div>
+            <div class="font-bold text-base mt-1 text-red-700">$ 200,000</div>
+            <div class="text-gray-500 mt-0.5">2 筆 ⚠️</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter -->
+      <div class="bg-white border border-gray-200 rounded-lg p-3 mb-4 flex items-center gap-2 text-sm flex-wrap">
+        <select class="border border-gray-300 rounded px-2 py-1 text-xs"><option>狀態：未沖銷</option><option>全部</option><option>已沖</option><option>逾期</option></select>
+        <select class="border border-gray-300 rounded px-2 py-1 text-xs"><option>客戶：全部</option><option>東方電子</option><option>世豐科技</option><option>捷盈科技</option></select>
+        <input class="border border-gray-300 rounded px-2 py-1 text-xs flex-1 min-w-[160px]" placeholder="🔍 搜尋客戶、發票號碼...">
+        <span class="ml-auto text-xs text-gray-500">已選 0 筆</span>
+        <button class="text-xs border border-gray-300 px-2 py-1 rounded">批次發催收</button>
+      </div>
+
+      <!-- AR Table -->
+      <div class="bg-white border border-gray-200 rounded-lg">
+        <table class="w-full text-sm">
+          <thead class="bg-gray-50 border-b border-gray-200 text-xs text-gray-500">
+            <tr>
+              <th class="text-left p-2 w-6"><input type="checkbox"></th>
+              <th class="text-left p-2">客戶</th>
+              <th class="text-left p-2">發票 / 訂單</th>
+              <th class="text-left p-2">開立日</th>
+              <th class="text-left p-2">到期日</th>
+              <th class="text-right p-2">原始金額</th>
+              <th class="text-right p-2">已收</th>
+              <th class="text-right p-2">未沖</th>
+              <th class="text-center p-2">帳齡</th>
+              <th class="text-center p-2">狀態</th>
+              <th class="text-center p-2 w-20">操作</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-100">
+            <tr class="bg-red-50 hover:bg-red-100">
+              <td class="p-2"><input type="checkbox"></td>
+              <td class="p-2">
+                <div class="font-medium">捷盈科技</div>
+                <div class="text-xs text-gray-500">統編 22334455</div>
+              </td>
+              <td class="p-2">
+                <div>SO-26020012</div>
+                <div class="text-xs text-gray-500">發票 AB-99887766</div>
+              </td>
+              <td class="p-2 text-xs">2026/02/10</td>
+              <td class="p-2 text-xs text-red-600 font-medium">2026/03/12</td>
+              <td class="p-2 text-right">$ 180,000</td>
+              <td class="p-2 text-right text-gray-400">$ 0</td>
+              <td class="p-2 text-right font-semibold">$ 180,000</td>
+              <td class="p-2 text-center"><span class="bg-red-200 text-red-800 text-xs px-1.5 py-0.5 rounded font-medium">逾期 62 天</span></td>
+              <td class="p-2 text-center"><span class="bg-red-100 text-red-700 text-xs px-2 py-0.5 rounded">逾期</span></td>
+              <td class="p-2 text-center">
+                <button class="text-xs text-blue-600 hover:underline">催收</button>
+              </td>
+            </tr>
+            <tr class="bg-red-50 hover:bg-red-100">
+              <td class="p-2"><input type="checkbox"></td>
+              <td class="p-2">
+                <div class="font-medium">東方電子</div>
+                <div class="text-xs text-gray-500">統編 11223344</div>
+              </td>
+              <td class="p-2">
+                <div>SO-26010023</div>
+                <div class="text-xs text-gray-500">發票 AC-12345678</div>
+              </td>
+              <td class="p-2 text-xs">2026/01/20</td>
+              <td class="p-2 text-xs text-red-600 font-medium">2026/02/19</td>
+              <td class="p-2 text-right">$ 240,000</td>
+              <td class="p-2 text-right">$ 120,000</td>
+              <td class="p-2 text-right font-semibold">$ 120,000</td>
+              <td class="p-2 text-center"><span class="bg-red-200 text-red-800 text-xs px-1.5 py-0.5 rounded font-medium">逾期 83 天</span></td>
+              <td class="p-2 text-center"><span class="bg-orange-100 text-orange-700 text-xs px-2 py-0.5 rounded">部分付款</span></td>
+              <td class="p-2 text-center">
+                <button class="text-xs text-blue-600 hover:underline">催收</button>
+              </td>
+            </tr>
+            <tr class="bg-orange-50 hover:bg-orange-100">
+              <td class="p-2"><input type="checkbox"></td>
+              <td class="p-2">
+                <div class="font-medium">世豐科技</div>
+                <div class="text-xs text-gray-500">統編 55667788</div>
+              </td>
+              <td class="p-2">
+                <div>SO-26030045</div>
+              </td>
+              <td class="p-2 text-xs">2026/03/15</td>
+              <td class="p-2 text-xs text-orange-600">2026/04/14</td>
+              <td class="p-2 text-right">$ 95,000</td>
+              <td class="p-2 text-right text-gray-400">$ 0</td>
+              <td class="p-2 text-right font-semibold">$ 95,000</td>
+              <td class="p-2 text-center"><span class="bg-orange-200 text-orange-800 text-xs px-1.5 py-0.5 rounded">逾期 29 天</span></td>
+              <td class="p-2 text-center"><span class="bg-red-100 text-red-700 text-xs px-2 py-0.5 rounded">逾期</span></td>
+              <td class="p-2 text-center">
+                <button class="text-xs text-blue-600 hover:underline">催收</button>
+              </td>
+            </tr>
+            <tr class="hover:bg-gray-50">
+              <td class="p-2"><input type="checkbox"></td>
+              <td class="p-2">
+                <div class="font-medium">東方電子</div>
+                <div class="text-xs text-gray-500">統編 11223344</div>
+              </td>
+              <td class="p-2">
+                <div>SO-26050008</div>
+                <div class="text-xs text-gray-500">發票 AB-78901234</div>
+              </td>
+              <td class="p-2 text-xs">2026/05/12</td>
+              <td class="p-2 text-xs">2026/06/11</td>
+              <td class="p-2 text-right">$ 120,000</td>
+              <td class="p-2 text-right text-gray-400">$ 0</td>
+              <td class="p-2 text-right font-semibold">$ 120,000</td>
+              <td class="p-2 text-center"><span class="bg-green-100 text-green-700 text-xs px-1.5 py-0.5 rounded">未到期</span></td>
+              <td class="p-2 text-center"><span class="bg-blue-100 text-blue-700 text-xs px-2 py-0.5 rounded">開立中</span></td>
+              <td class="p-2 text-center">
+                <button class="text-xs text-blue-600 hover:underline">收款</button>
+              </td>
+            </tr>
+            <tr class="hover:bg-gray-50">
+              <td class="p-2"><input type="checkbox"></td>
+              <td class="p-2">
+                <div class="font-medium">統一集團</div>
+                <div class="text-xs text-gray-500">統編 99887766</div>
+              </td>
+              <td class="p-2">
+                <div>SO-26050003</div>
+              </td>
+              <td class="p-2 text-xs">2026/05/10</td>
+              <td class="p-2 text-xs">2026/06/09</td>
+              <td class="p-2 text-right">$ 450,000</td>
+              <td class="p-2 text-right text-gray-400">$ 0</td>
+              <td class="p-2 text-right font-semibold">$ 450,000</td>
+              <td class="p-2 text-center"><span class="bg-green-100 text-green-700 text-xs px-1.5 py-0.5 rounded">未到期</span></td>
+              <td class="p-2 text-center"><span class="bg-blue-100 text-blue-700 text-xs px-2 py-0.5 rounded">開立中</span></td>
+              <td class="p-2 text-center">
+                <button class="text-xs text-blue-600 hover:underline">收款</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="p-2 text-xs text-gray-500 border-t border-gray-100 flex items-center justify-between">
+          <div>顯示 5 筆 / 共 86 筆</div>
+          <div class="flex gap-1">
+            <button class="px-2 py-0.5 border border-gray-300 rounded">‹</button>
+            <button class="px-2 py-0.5 bg-blue-600 text-white rounded">1</button>
+            <button class="px-2 py-0.5 border border-gray-300 rounded">2</button>
+            <button class="px-2 py-0.5 border border-gray-300 rounded">›</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI insight panel -->
+      <div class="bg-white border border-purple-200 rounded-lg p-4 mt-4">
+        <div class="flex items-center gap-2 mb-2">
+          <div class="w-7 h-7 rounded-lg ai-pill flex items-center justify-center">✨</div>
+          <div class="font-semibold text-sm">AI 催收建議</div>
+        </div>
+        <div class="grid grid-cols-3 gap-3 text-sm">
+          <div class="border border-red-200 bg-red-50 rounded p-3">
+            <div class="font-medium text-red-800">優先催收</div>
+            <div class="text-xs text-red-700 mt-1">捷盈科技 $180,000 已逾期 62 天，過去 6 個月平均逾期 45 天，建議撥電話並提供分期方案</div>
+          </div>
+          <div class="border border-orange-200 bg-orange-50 rounded p-3">
+            <div class="font-medium text-orange-800">提前提醒</div>
+            <div class="text-xs text-orange-700 mt-1">統一集團 $450,000 將於 6/9 到期，該客戶通常需提前 5 天提醒；建議今日寄送</div>
+          </div>
+          <div class="border border-blue-200 bg-blue-50 rounded p-3">
+            <div class="font-medium text-blue-800">客戶健康度</div>
+            <div class="text-xs text-blue-700 mt-1">東方電子已連兩月逾期，信用額度已使用 92%，建議檢視信用條件</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="wireframe-note mt-6" style="position: static; display: inline-block;">
+        <span class="annot-dot">I</span>應收設計重點：<b>帳齡桶可點選即篩選</b>（會計最常用）、<b>部分付款</b>顯示原始/已收/未沖三欄、<b>AI 催收建議</b>結合歷史付款行為，<b>催收按鈕</b>可一鍵寄出對帳單
+      </div>
+
+    </main>
+  </div>
+</section>
+
+<!-- ===================== Screen 9: Accounts Payable (AP) ===================== -->
+<section id="screen-ap" class="screen">
+  <div class="flex min-h-[800px]">
+
+    <!-- Sidebar -->
+    <aside class="w-56 bg-white border-r border-gray-200 p-3">
+      <div class="px-2 py-3">
+        <button class="w-full flex items-center justify-between gap-2 bg-gray-100 rounded-md px-2 py-1.5">
+          <div class="flex items-center gap-2"><div class="w-6 h-6 rounded bg-blue-600 text-white text-xs flex items-center justify-center font-bold">燁</div><div class="text-sm font-medium">燁達科技 / 2026</div></div>
+          <span class="text-gray-400">▾</span>
+        </button>
+      </div>
+      <nav class="mt-4 space-y-1 text-sm">
+        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer" onclick="showScreen('dashboard')">📊 儀表板</div>
+        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer" onclick="showScreen('invoice')">🧾 發票管理</div>
+        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer" onclick="showScreen('voucher')">📒 傳票管理</div>
+        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer" onclick="showScreen('ar')">💰 應收帳款</div>
+        <div class="px-3 py-2 rounded bg-blue-50 text-blue-700 font-medium">💳 應付帳款</div>
+        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer" onclick="showScreen('bank')">🏦 銀行對帳</div>
+        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer" onclick="showScreen('report')">📈 財務報表</div>
+        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer" onclick="showScreen('ai')">✨ AI 助手</div>
+        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer" onclick="showScreen('settings')">⚙️ 設定</div>
+      </nav>
+    </aside>
+
+    <!-- Main -->
+    <main class="flex-1 p-6 bg-gray-50">
+
+      <!-- Top -->
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <div class="text-2xl font-bold">應付帳款</div>
+          <div class="text-sm text-gray-500">2026 年 5 月 · 共 124 筆未付應付</div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button class="border border-gray-300 bg-white px-3 py-1.5 rounded text-sm">⇣ 匯出付款檔 (ACH)</button>
+          <button class="border border-gray-300 bg-white px-3 py-1.5 rounded text-sm">📅 排程付款</button>
+          <button class="bg-blue-600 text-white px-3 py-1.5 rounded text-sm">＋ 登錄付款</button>
+        </div>
+      </div>
+
+      <!-- KPI cards -->
+      <div class="grid grid-cols-4 gap-3 mb-4">
+        <div class="bg-white border border-gray-200 rounded-lg p-4">
+          <div class="text-xs text-gray-500">應付總額</div>
+          <div class="text-2xl font-bold mt-0.5">$ 1,653,800</div>
+          <div class="text-xs text-gray-500 mt-1">124 筆 · 48 家廠商</div>
+        </div>
+        <div class="bg-white border border-orange-200 rounded-lg p-4">
+          <div class="text-xs text-orange-600">本週需付</div>
+          <div class="text-2xl font-bold mt-0.5 text-orange-600">$ 580,000</div>
+          <div class="text-xs text-gray-500 mt-1">22 筆，最早 5/16</div>
+        </div>
+        <div class="bg-white border border-red-200 rounded-lg p-4">
+          <div class="text-xs text-red-600">逾期應付</div>
+          <div class="text-2xl font-bold mt-0.5 text-red-600">$ 85,000</div>
+          <div class="text-xs text-gray-500 mt-1">2 筆 · 影響信用</div>
+        </div>
+        <div class="bg-white border border-gray-200 rounded-lg p-4">
+          <div class="text-xs text-gray-500">平均付款天數 (DPO)</div>
+          <div class="text-2xl font-bold mt-0.5">38 天</div>
+          <div class="text-xs text-green-600 mt-1">優於同業 32 天</div>
+        </div>
+      </div>
+
+      <!-- Sub tabs -->
+      <div class="flex gap-1 mb-4 text-sm border-b border-gray-200">
+        <div class="px-4 py-2 border-b-2 border-blue-600 text-blue-700 font-medium">應付明細</div>
+        <div class="px-4 py-2 text-gray-500 hover:text-gray-800 cursor-pointer">付款排程</div>
+        <div class="px-4 py-2 text-gray-500 hover:text-gray-800 cursor-pointer">廠商總覽</div>
+        <div class="px-4 py-2 text-gray-500 hover:text-gray-800 cursor-pointer">付款歷史</div>
+      </div>
+
+      <!-- AI Payment Recommendation -->
+      <div class="bg-gradient-to-r from-purple-50 to-blue-50 border border-purple-200 rounded-lg p-4 mb-4">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-lg ai-pill flex items-center justify-center text-xl">✨</div>
+            <div>
+              <div class="font-semibold">本週 AI 付款建議</div>
+              <div class="text-xs text-gray-600">基於現金水位 $5.21M、本週應收 $890K、廠商信用評分</div>
+            </div>
+          </div>
+          <button class="bg-blue-600 text-white px-4 py-1.5 rounded text-sm">採用此排程 (22 筆)</button>
+        </div>
+        <div class="grid grid-cols-4 gap-3 mt-4 text-sm">
+          <div class="bg-white rounded p-3 border border-red-200">
+            <div class="text-xs text-red-600 font-medium">⚠️ 必須立即付</div>
+            <div class="font-bold mt-1">$ 85,000</div>
+            <div class="text-xs text-gray-500">逾期 2 筆</div>
+          </div>
+          <div class="bg-white rounded p-3 border border-orange-200">
+            <div class="text-xs text-orange-600 font-medium">本週應付</div>
+            <div class="font-bold mt-1">$ 580,000</div>
+            <div class="text-xs text-gray-500">本週到期 22 筆</div>
+          </div>
+          <div class="bg-white rounded p-3 border border-green-200">
+            <div class="text-xs text-green-600 font-medium">折扣機會</div>
+            <div class="font-bold mt-1">省 $ 12,400</div>
+            <div class="text-xs text-gray-500">3 筆 2/10 Net30</div>
+          </div>
+          <div class="bg-white rounded p-3 border border-blue-200">
+            <div class="text-xs text-blue-600 font-medium">建議延後</div>
+            <div class="font-bold mt-1">$ 280,000</div>
+            <div class="text-xs text-gray-500">5 筆下週再付仍安全</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter -->
+      <div class="bg-white border border-gray-200 rounded-lg p-3 mb-4 flex items-center gap-2 text-sm flex-wrap">
+        <select class="border border-gray-300 rounded px-2 py-1 text-xs"><option>狀態：未付</option><option>全部</option><option>已付</option><option>逾期</option></select>
+        <select class="border border-gray-300 rounded px-2 py-1 text-xs"><option>廠商：全部</option><option>聯華食品</option><option>欣旺水電</option></select>
+        <select class="border border-gray-300 rounded px-2 py-1 text-xs"><option>付款方式：全部</option><option>銀行轉帳</option><option>支票</option></select>
+        <input class="border border-gray-300 rounded px-2 py-1 text-xs flex-1 min-w-[160px]" placeholder="🔍 搜尋廠商、發票...">
+        <span class="ml-auto text-xs text-gray-500">已選 3 筆 · 合計 $ 73,250</span>
+        <button class="text-xs bg-blue-600 text-white px-3 py-1 rounded">批次付款</button>
+      </div>
+
+      <!-- AP Table -->
+      <div class="bg-white border border-gray-200 rounded-lg">
+        <table class="w-full text-sm">
+          <thead class="bg-gray-50 border-b border-gray-200 text-xs text-gray-500">
+            <tr>
+              <th class="text-left p-2 w-6"><input type="checkbox"></th>
+              <th class="text-left p-2">廠商</th>
+              <th class="text-left p-2">發票</th>
+              <th class="text-left p-2">開立日</th>
+              <th class="text-left p-2">到期日</th>
+              <th class="text-right p-2">應付金額</th>
+              <th class="text-left p-2">付款條件</th>
+              <th class="text-center p-2">AI 建議</th>
+              <th class="text-center p-2">狀態</th>
+              <th class="text-center p-2">操作</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-100">
+            <tr class="bg-red-50 hover:bg-red-100">
+              <td class="p-2"><input type="checkbox" checked></td>
+              <td class="p-2"><div class="font-medium">中天物流</div><div class="text-xs text-gray-500">統編 33445566</div></td>
+              <td class="p-2"><div>FX-20260315</div></td>
+              <td class="p-2 text-xs">2026/03/15</td>
+              <td class="p-2 text-xs text-red-600 font-medium">2026/04/14</td>
+              <td class="p-2 text-right font-semibold">$ 45,000</td>
+              <td class="p-2 text-xs">Net 30</td>
+              <td class="p-2 text-center"><span class="bg-red-200 text-red-800 text-xs px-1.5 py-0.5 rounded">立即付</span></td>
+              <td class="p-2 text-center"><span class="bg-red-100 text-red-700 text-xs px-2 py-0.5 rounded">逾期 29 天</span></td>
+              <td class="p-2 text-center"><button class="text-xs text-blue-600 hover:underline">付款</button></td>
+            </tr>
+            <tr class="bg-red-50 hover:bg-red-100">
+              <td class="p-2"><input type="checkbox" checked></td>
+              <td class="p-2"><div class="font-medium">大同電機</div><div class="text-xs text-gray-500">統編 77889900</div></td>
+              <td class="p-2"><div>DT-20260328</div></td>
+              <td class="p-2 text-xs">2026/03/28</td>
+              <td class="p-2 text-xs text-red-600 font-medium">2026/04/27</td>
+              <td class="p-2 text-right font-semibold">$ 40,000</td>
+              <td class="p-2 text-xs">Net 30</td>
+              <td class="p-2 text-center"><span class="bg-red-200 text-red-800 text-xs px-1.5 py-0.5 rounded">立即付</span></td>
+              <td class="p-2 text-center"><span class="bg-red-100 text-red-700 text-xs px-2 py-0.5 rounded">逾期 16 天</span></td>
+              <td class="p-2 text-center"><button class="text-xs text-blue-600 hover:underline">付款</button></td>
+            </tr>
+            <tr class="hover:bg-gray-50">
+              <td class="p-2"><input type="checkbox" checked></td>
+              <td class="p-2"><div class="font-medium">聯華食品</div><div class="text-xs text-gray-500">統編 44556677</div></td>
+              <td class="p-2"><div>LH-20260510</div></td>
+              <td class="p-2 text-xs">2026/05/10</td>
+              <td class="p-2 text-xs text-green-700 font-medium">2026/05/20</td>
+              <td class="p-2 text-right">$ 45,200</td>
+              <td class="p-2 text-xs">2/10 Net 30</td>
+              <td class="p-2 text-center"><span class="bg-green-100 text-green-700 text-xs px-1.5 py-0.5 rounded">取折扣</span></td>
+              <td class="p-2 text-center"><span class="bg-yellow-100 text-yellow-700 text-xs px-2 py-0.5 rounded">折扣窗口</span></td>
+              <td class="p-2 text-center"><button class="text-xs text-blue-600 hover:underline">付款</button></td>
+            </tr>
+            <tr class="hover:bg-gray-50">
+              <td class="p-2"><input type="checkbox"></td>
+              <td class="p-2"><div class="font-medium">欣旺水電</div><div class="text-xs text-gray-500">統編 23456789</div></td>
+              <td class="p-2"><div>AB-12345678</div></td>
+              <td class="p-2 text-xs">2026/05/11</td>
+              <td class="p-2 text-xs">2026/06/10</td>
+              <td class="p-2 text-right">$ 8,500</td>
+              <td class="p-2 text-xs">Net 30</td>
+              <td class="p-2 text-center"><span class="bg-blue-100 text-blue-700 text-xs px-1.5 py-0.5 rounded">下週付</span></td>
+              <td class="p-2 text-center"><span class="bg-blue-100 text-blue-700 text-xs px-2 py-0.5 rounded">未到期</span></td>
+              <td class="p-2 text-center"><button class="text-xs text-blue-600 hover:underline">付款</button></td>
+            </tr>
+            <tr class="hover:bg-gray-50">
+              <td class="p-2"><input type="checkbox"></td>
+              <td class="p-2"><div class="font-medium">台灣大哥大</div><div class="text-xs text-gray-500">統編 97162626</div></td>
+              <td class="p-2"><div>TWM-20260512</div></td>
+              <td class="p-2 text-xs">2026/05/12</td>
+              <td class="p-2 text-xs">2026/06/01</td>
+              <td class="p-2 text-right">$ 12,800</td>
+              <td class="p-2 text-xs">Net 20</td>
+              <td class="p-2 text-center"><span class="bg-blue-100 text-blue-700 text-xs px-1.5 py-0.5 rounded">下週付</span></td>
+              <td class="p-2 text-center"><span class="bg-blue-100 text-blue-700 text-xs px-2 py-0.5 rounded">未到期</span></td>
+              <td class="p-2 text-center"><button class="text-xs text-blue-600 hover:underline">付款</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="wireframe-note mt-6" style="position: static; display: inline-block;">
+        <span class="annot-dot">J</span>應付設計重點：<b>AI 付款建議</b>整合現金水位、到期日、折扣機會（如 2/10 Net30 提前付可省 2%）；<b>批次付款</b>可一鍵產生 ACH/銀行轉帳檔；<b>逾期</b>會影響廠商信用評分
+      </div>
+
+    </main>
+  </div>
+</section>
+
+<!-- ===================== Screen 10: Bank Reconciliation ===================== -->
+<section id="screen-bank" class="screen">
+  <div class="flex min-h-[800px]">
+
+    <!-- Sidebar -->
+    <aside class="w-56 bg-white border-r border-gray-200 p-3">
+      <div class="px-2 py-3">
+        <button class="w-full flex items-center justify-between gap-2 bg-gray-100 rounded-md px-2 py-1.5">
+          <div class="flex items-center gap-2"><div class="w-6 h-6 rounded bg-blue-600 text-white text-xs flex items-center justify-center font-bold">燁</div><div class="text-sm font-medium">燁達科技 / 2026</div></div>
+          <span class="text-gray-400">▾</span>
+        </button>
+      </div>
+      <nav class="mt-4 space-y-1 text-sm">
+        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer" onclick="showScreen('dashboard')">📊 儀表板</div>
+        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer" onclick="showScreen('invoice')">🧾 發票管理</div>
+        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer" onclick="showScreen('voucher')">📒 傳票管理</div>
+        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer" onclick="showScreen('ar')">💰 應收帳款</div>
+        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer" onclick="showScreen('ap')">💳 應付帳款</div>
+        <div class="px-3 py-2 rounded bg-blue-50 text-blue-700 font-medium">🏦 銀行對帳</div>
+        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer" onclick="showScreen('report')">📈 財務報表</div>
+        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer" onclick="showScreen('ai')">✨ AI 助手</div>
+        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer" onclick="showScreen('settings')">⚙️ 設定</div>
+      </nav>
+    </aside>
+
+    <!-- Main -->
+    <main class="flex-1 p-6 bg-gray-50">
+
+      <!-- Top -->
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <div class="text-2xl font-bold">銀行對帳</div>
+          <div class="text-sm text-gray-500">2026 年 5 月 · 玉山銀行 - 企業活存 0123-456-789012</div>
+        </div>
+        <div class="flex items-center gap-2">
+          <select class="border border-gray-300 bg-white px-3 py-1.5 rounded text-sm">
+            <option>玉山銀行 0123-456-789012</option>
+            <option>台新銀行 8023-12-456789</option>
+            <option>中信銀行 822-1234-5678</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Stepper -->
+      <div class="bg-white border border-gray-200 rounded-lg p-4 mb-4">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2 flex-1">
+            <div class="w-8 h-8 rounded-full bg-green-600 text-white flex items-center justify-center text-sm font-bold">✓</div>
+            <div>
+              <div class="text-sm font-medium">1. 上傳銀行 CSV</div>
+              <div class="text-xs text-gray-500">已上傳 124 筆交易</div>
+            </div>
+          </div>
+          <div class="flex-1 h-0.5 bg-green-600"></div>
+          <div class="flex items-center gap-2 flex-1">
+            <div class="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center text-sm font-bold">2</div>
+            <div>
+              <div class="text-sm font-medium">AI 自動比對</div>
+              <div class="text-xs text-blue-600">處理中（98 / 124）</div>
+            </div>
+          </div>
+          <div class="flex-1 h-0.5 bg-gray-300"></div>
+          <div class="flex items-center gap-2 flex-1">
+            <div class="w-8 h-8 rounded-full bg-gray-300 text-gray-600 flex items-center justify-center text-sm font-bold">3</div>
+            <div>
+              <div class="text-sm font-medium text-gray-500">3. 人工確認</div>
+              <div class="text-xs text-gray-400">26 筆需處理</div>
+            </div>
+          </div>
+          <div class="flex-1 h-0.5 bg-gray-300"></div>
+          <div class="flex items-center gap-2 flex-1">
+            <div class="w-8 h-8 rounded-full bg-gray-300 text-gray-600 flex items-center justify-center text-sm font-bold">4</div>
+            <div>
+              <div class="text-sm font-medium text-gray-500">4. 完成對帳</div>
+              <div class="text-xs text-gray-400">餘額相符</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Balance summary -->
+      <div class="grid grid-cols-4 gap-3 mb-4">
+        <div class="bg-white border border-gray-200 rounded-lg p-4">
+          <div class="text-xs text-gray-500">期初餘額 (5/1)</div>
+          <div class="text-xl font-bold mt-0.5">$ 3,180,400</div>
+          <div class="text-xs text-gray-500">銀行端</div>
+        </div>
+        <div class="bg-white border border-gray-200 rounded-lg p-4">
+          <div class="text-xs text-gray-500">期末餘額 (5/13)</div>
+          <div class="text-xl font-bold mt-0.5">$ 5,210,400</div>
+          <div class="text-xs text-gray-500">銀行端</div>
+        </div>
+        <div class="bg-white border border-gray-200 rounded-lg p-4">
+          <div class="text-xs text-gray-500">帳上餘額</div>
+          <div class="text-xl font-bold mt-0.5">$ 5,176,200</div>
+          <div class="text-xs text-gray-500">系統計算</div>
+        </div>
+        <div class="bg-white border border-orange-200 rounded-lg p-4">
+          <div class="text-xs text-orange-600">差異</div>
+          <div class="text-xl font-bold mt-0.5 text-orange-600">$ 34,200</div>
+          <div class="text-xs text-gray-500">需釐清 26 筆</div>
+        </div>
+      </div>
+
+      <!-- Upload area (collapsed since completed) + tabs -->
+      <div class="flex gap-1 mb-3 text-sm border-b border-gray-200">
+        <div class="px-4 py-2 border-b-2 border-blue-600 text-blue-700 font-medium flex items-center gap-1">需處理 <span class="bg-orange-500 text-white text-xs rounded-full px-1.5">26</span></div>
+        <div class="px-4 py-2 text-gray-500 hover:text-gray-800 cursor-pointer flex items-center gap-1">已自動比對 <span class="bg-green-500 text-white text-xs rounded-full px-1.5">98</span></div>
+        <div class="px-4 py-2 text-gray-500 hover:text-gray-800 cursor-pointer">忽略</div>
+      </div>
+
+      <!-- Split: bank txn list (left) + suggested match (right) -->
+      <div class="grid grid-cols-5 gap-4">
+
+        <!-- Bank Transactions (left) -->
+        <div class="col-span-3 bg-white border border-gray-200 rounded-lg">
+          <div class="p-3 border-b border-gray-200 flex items-center justify-between">
+            <div class="font-semibold text-sm">銀行交易（CSV 匯入）</div>
+            <button class="text-xs text-blue-600 hover:underline">⤓ 重新上傳 CSV</button>
+          </div>
+
+          <div class="divide-y divide-gray-100">
+            <!-- Selected: matched suggestion -->
+            <div class="p-3 bg-blue-50 border-l-4 border-blue-600 cursor-pointer">
+              <div class="flex items-center justify-between">
+                <div>
+                  <div class="text-sm font-medium">入帳 - 東方電子 ATM 轉入</div>
+                  <div class="text-xs text-gray-500">2026/05/12 14:23 · 餘額 $5,210,400</div>
+                </div>
+                <div class="text-right">
+                  <div class="text-base font-semibold text-green-600">+ $ 120,000</div>
+                  <div class="text-xs text-gray-500">收入</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Unmatched - needs new JV -->
+            <div class="p-3 hover:bg-gray-50 cursor-pointer">
+              <div class="flex items-center justify-between">
+                <div>
+                  <div class="text-sm">手續費</div>
+                  <div class="text-xs text-gray-500">2026/05/12 14:23 · 帳上無對應</div>
+                </div>
+                <div class="text-right">
+                  <div class="text-sm font-semibold text-red-600">- $ 30</div>
+                  <div class="text-xs text-orange-600">需建傳票</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Multiple match candidates -->
+            <div class="p-3 hover:bg-gray-50 cursor-pointer">
+              <div class="flex items-center justify-between">
+                <div>
+                  <div class="text-sm">ACH 入帳</div>
+                  <div class="text-xs text-gray-500">2026/05/11 09:15 · 摘要不明確</div>
+                </div>
+                <div class="text-right">
+                  <div class="text-sm font-semibold text-green-600">+ $ 95,000</div>
+                  <div class="text-xs text-yellow-600">3 個可能對應</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- ATM cash -->
+            <div class="p-3 hover:bg-gray-50 cursor-pointer">
+              <div class="flex items-center justify-between">
+                <div>
+                  <div class="text-sm">ATM 提款</div>
+                  <div class="text-xs text-gray-500">2026/05/10 16:45 · 員工差旅金</div>
+                </div>
+                <div class="text-right">
+                  <div class="text-sm font-semibold text-red-600">- $ 20,000</div>
+                  <div class="text-xs text-orange-600">需建傳票</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Already matched -->
+            <div class="p-3 hover:bg-gray-50 cursor-pointer opacity-60">
+              <div class="flex items-center justify-between">
+                <div>
+                  <div class="text-sm">轉出 - 薪資撥付</div>
+                  <div class="text-xs text-gray-500">2026/05/10 09:00 ✓ 已比對 J20260510-022</div>
+                </div>
+                <div class="text-right">
+                  <div class="text-sm font-semibold text-red-600">- $ 1,840,000</div>
+                  <div class="text-xs text-green-600">已沖</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Discount payment -->
+            <div class="p-3 hover:bg-gray-50 cursor-pointer">
+              <div class="flex items-center justify-between">
+                <div>
+                  <div class="text-sm">支出 - 聯華食品付款 (95% 取折扣)</div>
+                  <div class="text-xs text-gray-500">2026/05/10 11:22 · 對應 AP 但金額不符</div>
+                </div>
+                <div class="text-right">
+                  <div class="text-sm font-semibold text-red-600">- $ 42,940</div>
+                  <div class="text-xs text-yellow-600">部分相符 (差 $2,260)</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bank fee -->
+            <div class="p-3 hover:bg-gray-50 cursor-pointer">
+              <div class="flex items-center justify-between">
+                <div>
+                  <div class="text-sm">服務費</div>
+                  <div class="text-xs text-gray-500">2026/05/05 00:00 · 每月固定</div>
+                </div>
+                <div class="text-right">
+                  <div class="text-sm font-semibold text-red-600">- $ 150</div>
+                  <div class="text-xs text-blue-600">建議自動規則</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: suggested matching -->
+        <div class="col-span-2 bg-white border border-gray-200 rounded-lg p-4">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <div class="font-semibold">比對建議</div>
+              <div class="text-xs text-gray-500">針對選中的銀行交易，找出帳上可能對應</div>
+            </div>
+            <span class="text-xs bg-green-100 text-green-700 px-2 py-0.5 rounded font-medium">信心度 96%</span>
+          </div>
+
+          <!-- The selected bank txn (echo) -->
+          <div class="bg-blue-50 border border-blue-300 rounded p-3 mb-3">
+            <div class="text-xs text-blue-700 font-medium mb-1">銀行交易</div>
+            <div class="text-sm">入帳 - 東方電子 ATM 轉入</div>
+            <div class="text-xs text-gray-500 mt-1">2026/05/12 14:23</div>
+            <div class="text-lg font-bold text-green-600 mt-1">+ $ 120,000</div>
+          </div>
+
+          <!-- Suggested AR match -->
+          <div class="text-xs font-semibold text-gray-700 mb-2">↓ 建議沖抵</div>
+          <div class="border-2 border-green-400 bg-green-50 rounded p-3 mb-2">
+            <div class="flex items-center justify-between mb-1">
+              <div class="text-xs text-green-700 font-medium">應收帳款</div>
+              <span class="text-xs text-green-700 font-bold">最佳匹配</span>
+            </div>
+            <div class="text-sm font-medium">東方電子 SO-26050008</div>
+            <div class="text-xs text-gray-500">發票 AB-78901234 · 開立 5/12</div>
+            <div class="text-base font-bold mt-1">$ 120,000</div>
+            <div class="text-xs text-green-700 mt-1">✓ 金額相符 · ✓ 客戶相符 · ✓ 日期相符</div>
+          </div>
+
+          <!-- Alternative matches -->
+          <div class="text-xs text-gray-500 mb-2">其他可能（信心度較低）：</div>
+          <div class="border border-gray-200 rounded p-2 mb-2 hover:bg-gray-50 cursor-pointer">
+            <div class="text-xs">統一集團 SO-26050003 部分付款</div>
+            <div class="text-xs text-gray-500">金額相符但客戶不符</div>
+          </div>
+
+          <!-- Action -->
+          <div class="border-t border-gray-200 mt-3 pt-3">
+            <div class="text-xs font-semibold mb-2">確認動作</div>
+            <div class="space-y-2">
+              <button class="w-full bg-blue-600 text-white py-2 rounded text-sm">✓ 沖抵此 AR 並建傳票</button>
+              <button class="w-full border border-gray-300 py-2 rounded text-sm">手動選擇其他...</button>
+              <button class="w-full border border-gray-300 py-2 rounded text-sm">建立新傳票（不對應 AR）</button>
+              <button class="w-full text-xs text-gray-500 hover:underline">標記為「忽略」</button>
+            </div>
+          </div>
+
+          <!-- AI rule learning -->
+          <div class="mt-4 border border-purple-200 bg-purple-50 rounded p-3">
+            <div class="text-xs text-purple-800 font-medium">✨ 建立自動規則？</div>
+            <div class="text-xs text-purple-700 mt-1">
+              偵測到「東方電子」過去 6 個月皆以 ATM 轉入收款。要建立規則：「東方電子 ATM 轉入 → 自動沖 AR」嗎？
+            </div>
+            <button class="text-xs text-purple-700 underline mt-1">建立規則</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="wireframe-note mt-6" style="position: static; display: inline-block;">
+        <span class="annot-dot">K</span>銀行對帳設計重點：<b>四步驟 Stepper</b>讓會計清楚進度；<b>AI 比對含信心度</b>，金額/客戶/日期三軸計分；<b>部分相符</b>（折扣付款）自動偵測差額並建議掛「進貨折讓」；<b>自動規則學習</b>每月固定交易（手續費、薪資、租金）一次設定永久受用
+      </div>
+
+    </main>
+  </div>
+</section>
+
+<!-- ===================== Screen 11: Mobile Expense Reimbursement ===================== -->
+<section id="screen-mobile" class="screen">
+  <div class="bg-gray-100 min-h-[800px] p-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="mb-4">
+        <h2 class="text-xl font-bold">📱 員工費用報銷 - Mobile App 線稿</h2>
+        <div class="text-sm text-gray-500">三個關鍵畫面：拍照上傳、OCR 確認、報銷單清單。設計用於 iOS Safari / Chrome Android，375px 寬</div>
+      </div>
+
+      <div class="grid grid-cols-3 gap-8 justify-items-center">
+
+        <!-- Phone frame 1: Camera Upload -->
+        <div>
+          <div class="text-center text-sm font-medium mb-2">① 拍照上傳</div>
+          <div class="bg-black rounded-[40px] p-2 w-[300px] shadow-xl">
+            <div class="bg-white rounded-[32px] overflow-hidden">
+              <!-- status bar -->
+              <div class="bg-gray-50 px-5 py-2 flex justify-between text-xs">
+                <span>9:41</span>
+                <span>📶 100%</span>
+              </div>
+              <!-- header -->
+              <div class="bg-blue-600 text-white px-4 py-3 flex items-center justify-between">
+                <button class="text-white">←</button>
+                <div class="font-semibold text-sm">新增報銷</div>
+                <button class="text-white text-xs">草稿</button>
+              </div>
+
+              <div class="p-4 text-sm">
+                <div class="text-xs text-gray-500 mb-2">步驟 1 / 3：拍照或選擇收據</div>
+
+                <!-- Camera view placeholder -->
+                <div class="bg-gray-900 rounded-lg h-[280px] relative overflow-hidden mb-3">
+                  <div class="absolute inset-0 flex items-center justify-center">
+                    <div class="text-white text-center">
+                      <div class="text-5xl mb-2">📷</div>
+                      <div class="text-xs">對準收據邊框</div>
+                    </div>
+                  </div>
+                  <!-- 框 -->
+                  <div class="absolute" style="top:30%; left:10%; width:80%; height:50%; border:2px dashed rgba(255,255,255,0.6); border-radius:4px;"></div>
+                  <!-- corner accents -->
+                  <div class="absolute top-2 left-2 w-6 h-6 border-t-2 border-l-2 border-yellow-400"></div>
+                  <div class="absolute top-2 right-2 w-6 h-6 border-t-2 border-r-2 border-yellow-400"></div>
+                  <div class="absolute bottom-2 left-2 w-6 h-6 border-b-2 border-l-2 border-yellow-400"></div>
+                  <div class="absolute bottom-2 right-2 w-6 h-6 border-b-2 border-r-2 border-yellow-400"></div>
+                </div>
+
+                <button class="w-full bg-blue-600 text-white py-3 rounded-lg font-medium mb-2">
+                  📷 拍照
+                </button>
+                <button class="w-full border border-gray-300 py-3 rounded-lg text-gray-700">
+                  🖼 從相簿選擇
+                </button>
+                <button class="w-full text-gray-500 py-2 text-xs mt-2">
+                  💡 一次最多選 5 張收據
+                </button>
+              </div>
+
+              <!-- bottom nav -->
+              <div class="border-t border-gray-200 flex justify-around py-2">
+                <div class="text-center text-xs text-gray-400">
+                  <div>🏠</div>首頁
+                </div>
+                <div class="text-center text-xs text-blue-600 font-medium">
+                  <div>📷</div>新增
+                </div>
+                <div class="text-center text-xs text-gray-400">
+                  <div>📋</div>我的報銷
+                </div>
+                <div class="text-center text-xs text-gray-400">
+                  <div>👤</div>我
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Phone frame 2: OCR confirm -->
+        <div>
+          <div class="text-center text-sm font-medium mb-2">② OCR 確認與分類</div>
+          <div class="bg-black rounded-[40px] p-2 w-[300px] shadow-xl">
+            <div class="bg-white rounded-[32px] overflow-hidden">
+              <div class="bg-gray-50 px-5 py-2 flex justify-between text-xs">
+                <span>9:42</span>
+                <span>📶 100%</span>
+              </div>
+              <div class="bg-blue-600 text-white px-4 py-3 flex items-center justify-between">
+                <button class="text-white">←</button>
+                <div class="font-semibold text-sm">確認收據</div>
+                <button class="text-white text-xs">完成</button>
+              </div>
+
+              <div class="p-4 text-sm overflow-y-auto" style="max-height: 540px;">
+                <div class="text-xs text-gray-500 mb-2">步驟 2 / 3：確認辨識結果</div>
+
+                <!-- Receipt thumb + OCR result -->
+                <div class="flex gap-2 mb-3">
+                  <div class="w-16 h-20 bg-gray-100 border border-gray-300 rounded text-xs flex items-center justify-center text-gray-400 flex-shrink-0">
+                    🧾<br>收據縮圖
+                  </div>
+                  <div class="flex-1">
+                    <div class="text-xs text-gray-500">商家</div>
+                    <input class="w-full text-sm border-b border-gray-300 py-1 outline-none focus:border-blue-500" value="鼎泰豐 信義店">
+                    <div class="text-xs text-green-600 mt-0.5">AI 信心度 96%</div>
+                  </div>
+                </div>
+
+                <!-- Fields -->
+                <div class="space-y-3">
+                  <div>
+                    <div class="text-xs text-gray-500 mb-1">日期</div>
+                    <input class="w-full text-sm border border-gray-300 rounded px-2 py-1.5" value="2026/05/12">
+                  </div>
+
+                  <div>
+                    <div class="text-xs text-gray-500 mb-1">金額 (含稅)</div>
+                    <input class="w-full text-lg font-bold border border-gray-300 rounded px-2 py-2" value="2,850" inputmode="numeric">
+                  </div>
+
+                  <div>
+                    <div class="text-xs text-gray-500 mb-1">類別 <span class="ai-pill text-xs px-1.5 py-0.5 rounded ml-1">AI 推薦</span></div>
+                    <div class="grid grid-cols-3 gap-2 text-xs">
+                      <button class="bg-blue-600 text-white py-2 rounded font-medium">🍱 餐費</button>
+                      <button class="border border-gray-300 py-2 rounded">🚕 交通</button>
+                      <button class="border border-gray-300 py-2 rounded">🏨 住宿</button>
+                      <button class="border border-gray-300 py-2 rounded">📋 文具</button>
+                      <button class="border border-gray-300 py-2 rounded">📞 通訊</button>
+                      <button class="border border-gray-300 py-2 rounded">📦 其他</button>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div class="text-xs text-gray-500 mb-1">用途說明</div>
+                    <textarea class="w-full text-sm border border-gray-300 rounded px-2 py-1.5" rows="2" placeholder="例：與客戶東方電子洽談合約">與客戶東方電子洽談合約 (3 人)</textarea>
+                  </div>
+
+                  <div>
+                    <div class="text-xs text-gray-500 mb-1">專案 / 部門</div>
+                    <select class="w-full text-sm border border-gray-300 rounded px-2 py-1.5">
+                      <option>業務部 - 東方專案</option>
+                    </select>
+                  </div>
+
+                  <!-- Policy check -->
+                  <div class="bg-green-50 border border-green-200 rounded p-2 text-xs">
+                    <div class="text-green-800 font-medium">✓ 符合公司差旅規定</div>
+                    <div class="text-green-700 mt-0.5">客戶招待餐費上限 $1,000/人，本筆 3 人合理</div>
+                  </div>
+                </div>
+
+                <button class="w-full bg-blue-600 text-white py-3 rounded-lg font-medium mt-4">
+                  下一步 →
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Phone frame 3: My expenses list -->
+        <div>
+          <div class="text-center text-sm font-medium mb-2">③ 我的報銷單</div>
+          <div class="bg-black rounded-[40px] p-2 w-[300px] shadow-xl">
+            <div class="bg-white rounded-[32px] overflow-hidden">
+              <div class="bg-gray-50 px-5 py-2 flex justify-between text-xs">
+                <span>9:43</span>
+                <span>📶 100%</span>
+              </div>
+              <div class="bg-blue-600 text-white px-4 py-3 flex items-center justify-between">
+                <div class="font-semibold text-base">我的報銷</div>
+                <button class="text-white text-xs">＋</button>
+              </div>
+
+              <div class="p-3 text-sm overflow-y-auto" style="max-height: 540px;">
+
+                <!-- summary cards -->
+                <div class="grid grid-cols-2 gap-2 mb-3 text-xs">
+                  <div class="bg-blue-50 rounded p-2">
+                    <div class="text-gray-500">本月已報</div>
+                    <div class="font-bold text-base text-blue-700">$ 8,420</div>
+                  </div>
+                  <div class="bg-orange-50 rounded p-2">
+                    <div class="text-gray-500">待簽核</div>
+                    <div class="font-bold text-base text-orange-700">2 筆</div>
+                  </div>
+                </div>
+
+                <!-- filter tabs -->
+                <div class="flex gap-1 mb-3 text-xs">
+                  <button class="bg-blue-600 text-white px-2 py-1 rounded">全部</button>
+                  <button class="text-gray-500 px-2 py-1">草稿</button>
+                  <button class="text-gray-500 px-2 py-1">待簽核</button>
+                  <button class="text-gray-500 px-2 py-1">已核可</button>
+                </div>
+
+                <!-- expense items -->
+                <div class="space-y-2">
+                  <!-- pending -->
+                  <div class="bg-orange-50 border border-orange-200 rounded p-3">
+                    <div class="flex justify-between items-start mb-1">
+                      <div>
+                        <div class="font-medium text-sm">🍱 鼎泰豐 信義店</div>
+                        <div class="text-xs text-gray-500">客戶招待 · 東方專案</div>
+                      </div>
+                      <div class="text-right">
+                        <div class="font-bold">$ 2,850</div>
+                        <div class="text-xs text-orange-600">待簽核</div>
+                      </div>
+                    </div>
+                    <div class="text-xs text-gray-500">5/12 · 等待 林佳怡 簽核</div>
+                  </div>
+
+                  <div class="bg-orange-50 border border-orange-200 rounded p-3">
+                    <div class="flex justify-between items-start mb-1">
+                      <div>
+                        <div class="font-medium text-sm">🚕 Uber 出差</div>
+                        <div class="text-xs text-gray-500">客戶拜訪 · 統一集團</div>
+                      </div>
+                      <div class="text-right">
+                        <div class="font-bold">$ 480</div>
+                        <div class="text-xs text-orange-600">待簽核</div>
+                      </div>
+                    </div>
+                    <div class="text-xs text-gray-500">5/11 · 等待 林佳怡 簽核</div>
+                  </div>
+
+                  <!-- approved -->
+                  <div class="bg-green-50 border border-green-200 rounded p-3">
+                    <div class="flex justify-between items-start mb-1">
+                      <div>
+                        <div class="font-medium text-sm">🏨 福華大飯店</div>
+                        <div class="text-xs text-gray-500">出差住宿 · 高雄</div>
+                      </div>
+                      <div class="text-right">
+                        <div class="font-bold">$ 3,200</div>
+                        <div class="text-xs text-green-600">✓ 已核可</div>
+                      </div>
+                    </div>
+                    <div class="text-xs text-gray-500">5/08 · 將於 5/25 撥款</div>
+                  </div>
+
+                  <div class="bg-green-50 border border-green-200 rounded p-3">
+                    <div class="flex justify-between items-start mb-1">
+                      <div>
+                        <div class="font-medium text-sm">🚕 計程車 - 機場</div>
+                        <div class="text-xs text-gray-500">出差交通</div>
+                      </div>
+                      <div class="text-right">
+                        <div class="font-bold">$ 1,250</div>
+                        <div class="text-xs text-green-600">✓ 已核可</div>
+                      </div>
+                    </div>
+                    <div class="text-xs text-gray-500">5/08 · 將於 5/25 撥款</div>
+                  </div>
+
+                  <!-- draft -->
+                  <div class="bg-gray-50 border border-gray-200 rounded p-3">
+                    <div class="flex justify-between items-start mb-1">
+                      <div>
+                        <div class="font-medium text-sm">📦 文具用品</div>
+                        <div class="text-xs text-gray-500">草稿 · 未提交</div>
+                      </div>
+                      <div class="text-right">
+                        <div class="font-bold">$ 640</div>
+                        <div class="text-xs text-gray-500">草稿</div>
+                      </div>
+                    </div>
+                    <div class="text-xs text-gray-500">5/13 · 點此完成</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="border-t border-gray-200 flex justify-around py-2">
+                <div class="text-center text-xs text-gray-400">
+                  <div>🏠</div>首頁
+                </div>
+                <div class="text-center text-xs text-gray-400">
+                  <div>📷</div>新增
+                </div>
+                <div class="text-center text-xs text-blue-600 font-medium">
+                  <div>📋</div>我的報銷
+                </div>
+                <div class="text-center text-xs text-gray-400">
+                  <div>👤</div>我
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="max-w-4xl mx-auto mt-8">
+        <div class="wireframe-note" style="position: static; display: inline-block;">
+          <span class="annot-dot">L</span>Mobile 報銷設計重點：<b>三步驟流程</b>降低員工抗拒（最快 30 秒提交）；<b>類別 AI 推薦</b>依商家名稱自動選；<b>政策即時檢查</b>（差旅上限）避免事後被退回；<b>提交後自動進入會計工作流</b>（連動 FR-AP 與 FR-JV）；採 PWA + 原生相機 API
+        </div>
+
+        <div class="grid grid-cols-2 gap-4 mt-6">
+          <div class="bg-white border border-gray-200 rounded-lg p-4">
+            <div class="font-semibold mb-2">員工視角的設計目標</div>
+            <ul class="text-sm text-gray-700 space-y-1 list-disc pl-5">
+              <li>30 秒內完成單筆報銷（包含拍照）</li>
+              <li>不用記憶會計科目；類別只給 6 個常見</li>
+              <li>離線可拍照儲存，連網後自動上傳</li>
+              <li>核可後可看到「將於 X 日撥款」確切時間</li>
+              <li>失敗/退回時 push 通知，含退回原因</li>
+            </ul>
+          </div>
+          <div class="bg-white border border-gray-200 rounded-lg p-4">
+            <div class="font-semibold mb-2">會計視角的後端串接</div>
+            <ul class="text-sm text-gray-700 space-y-1 list-disc pl-5">
+              <li>核可後自動產生 AP（廠商 = 員工本人）</li>
+              <li>同時建立傳票草稿（借：費用科目；貸：應付）</li>
+              <li>批次撥款（每月 25 日）產生付款檔</li>
+              <li>類別 → 科目映射在「設定 / 自動化規則」配置</li>
+              <li>所有原始收據存 S3，與報銷單關聯保存 7 年</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
 <!-- ============= Footer annotations summary ============= -->
 <footer class="bg-gray-900 text-gray-300 px-6 py-6 text-xs">
   <div class="max-w-6xl mx-auto">
@@ -2002,8 +3121,12 @@
       <div><span class="annot-dot">F</span>傳票借貸自動平衡、多維輔助項目、沖銷不刪除</div>
       <div><span class="annot-dot">G</span>報表可下鑽、多維切片、AI 解讀面板、排程寄送</div>
       <div><span class="annot-dot">H</span>RBAC 6 預設角色、外部會計師唯讀、整合中台</div>
+      <div><span class="annot-dot">I</span>應收：帳齡桶可點選、AI 催收建議含客戶健康度</div>
+      <div><span class="annot-dot">J</span>應付：AI 付款排程整合現金 + 折扣 + 信用評分</div>
+      <div><span class="annot-dot">K</span>銀行對帳：4 步驟、AI 比對含信心度、自動規則學習</div>
+      <div><span class="annot-dot">L</span>Mobile 報銷：30 秒提交、政策即時檢查、PWA</div>
     </div>
-    <div class="mt-4 text-gray-500">Sancho AI Suite · AccountingAI Module · Wireframe v1.1 · for internal review only</div>
+    <div class="mt-4 text-gray-500">Sancho AI Suite · AccountingAI Module · Wireframe v1.2 · 11 screens · for internal review only</div>
   </div>
 </footer>
 
