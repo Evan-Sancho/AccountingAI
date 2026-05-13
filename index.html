@@ -1,0 +1,2021 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>Sancho AccountingAI - UI Wireframe v1</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  body { font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif; background: #f3f4f6; }
+  .wireframe-note { position: absolute; background: #fef3c7; border: 1px dashed #b45309; color: #92400e; font-size: 11px; padding: 2px 8px; border-radius: 4px; z-index: 50; }
+  .annot-dot { display: inline-flex; width: 18px; height: 18px; border-radius: 999px; background: #f59e0b; color: white; font-size: 11px; align-items: center; justify-content: center; font-weight: bold; margin-right: 6px; }
+  .screen { display: none; }
+  .screen.active { display: block; }
+  .tab-active { background: #1e40af !important; color: white !important; }
+  .ai-pill { background: linear-gradient(90deg, #6366f1, #8b5cf6); color: white; }
+  .skeleton-line { background: #e5e7eb; height: 12px; border-radius: 4px; }
+  /* sample chart bars */
+  .bar { display: inline-block; width: 18px; background: #3b82f6; margin-right: 4px; vertical-align: bottom; }
+</style>
+</head>
+<body class="text-gray-800">
+
+<!-- ============= Wireframe top selector ============= -->
+<div class="bg-gray-900 text-white px-6 py-3 flex items-center justify-between sticky top-0 z-40 shadow-lg">
+  <div class="flex items-center gap-3">
+    <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center font-bold">S</div>
+    <div>
+      <div class="font-semibold text-sm">Sancho AccountingAI — Wireframe v1</div>
+      <div class="text-xs text-gray-400">B2B 垂直 AI SaaS · 中小企業會計自動化模組</div>
+    </div>
+  </div>
+  <div class="flex gap-1 text-xs flex-wrap">
+    <button onclick="showScreen('login')" id="tab-login" class="px-2.5 py-1.5 rounded hover:bg-gray-700 tab-active">① 登入</button>
+    <button onclick="showScreen('dashboard')" id="tab-dashboard" class="px-2.5 py-1.5 rounded hover:bg-gray-700">② Dashboard</button>
+    <button onclick="showScreen('invoice')" id="tab-invoice" class="px-2.5 py-1.5 rounded hover:bg-gray-700">③ 發票 OCR</button>
+    <button onclick="showScreen('voucher')" id="tab-voucher" class="px-2.5 py-1.5 rounded hover:bg-gray-700">④ 傳票</button>
+    <button onclick="showScreen('report')" id="tab-report" class="px-2.5 py-1.5 rounded hover:bg-gray-700">⑤ 報表</button>
+    <button onclick="showScreen('settings')" id="tab-settings" class="px-2.5 py-1.5 rounded hover:bg-gray-700">⑥ 設定</button>
+    <button onclick="showScreen('ai')" id="tab-ai" class="px-2.5 py-1.5 rounded hover:bg-gray-700">⑦ AI 助手</button>
+  </div>
+  <div class="text-xs text-gray-400">v1.1 · 2026-05-13</div>
+</div>
+
+<!-- ===================== Screen 1: Login + Multi-Company ===================== -->
+<section id="screen-login" class="screen active">
+  <div class="min-h-[700px] flex">
+    <!-- Left brand panel -->
+    <div class="w-1/2 bg-gradient-to-br from-blue-700 via-indigo-700 to-purple-800 text-white p-12 flex flex-col justify-between">
+      <div>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center text-xl font-bold">S</div>
+          <div class="text-xl font-semibold">Sancho AI Suite</div>
+        </div>
+        <div class="mt-16">
+          <div class="text-4xl font-bold leading-tight">讓 AI 幫你<br>記完今天的帳</div>
+          <div class="mt-6 text-blue-100 text-sm leading-relaxed">
+            台灣電子發票自動入帳 · AI 智能分錄推薦<br>
+            多公司多帳套 · 符合會計法規 · ERP 雙向同步
+          </div>
+        </div>
+      </div>
+      <div class="text-xs text-blue-200/80">
+        © 2026 Sancho Energy · ISO 27001 認證 · 個資法合規
+      </div>
+    </div>
+
+    <!-- Right login panel -->
+    <div class="w-1/2 bg-white p-12 flex items-center justify-center">
+      <div class="w-full max-w-md">
+        <div id="login-step1">
+          <div class="text-2xl font-bold mb-1">歡迎回來</div>
+          <div class="text-sm text-gray-500 mb-8">請使用你的企業帳號登入</div>
+
+          <label class="text-xs font-medium text-gray-600">電子信箱</label>
+          <input class="w-full mt-1 mb-4 px-3 py-2.5 border border-gray-300 rounded-md focus:border-blue-500 outline-none" placeholder="evan.chen@sanchoenergy.com" value="evan.chen@sanchoenergy.com">
+
+          <label class="text-xs font-medium text-gray-600">密碼</label>
+          <input type="password" class="w-full mt-1 mb-2 px-3 py-2.5 border border-gray-300 rounded-md focus:border-blue-500 outline-none" placeholder="••••••••" value="password123">
+
+          <div class="flex items-center justify-between text-xs mb-6">
+            <label class="flex items-center gap-1.5 text-gray-600"><input type="checkbox" class="rounded"> 30 天免重新登入</label>
+            <a class="text-blue-600 hover:underline" href="#">忘記密碼？</a>
+          </div>
+
+          <button onclick="document.getElementById('login-step1').style.display='none'; document.getElementById('login-step2').style.display='block';" class="w-full bg-blue-600 hover:bg-blue-700 text-white py-2.5 rounded-md font-medium">登入</button>
+
+          <div class="my-6 flex items-center gap-3 text-xs text-gray-400">
+            <div class="flex-1 h-px bg-gray-200"></div> 或使用 SSO <div class="flex-1 h-px bg-gray-200"></div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2 text-sm">
+            <button class="border border-gray-300 rounded-md py-2 hover:bg-gray-50">Google</button>
+            <button class="border border-gray-300 rounded-md py-2 hover:bg-gray-50">Microsoft</button>
+            <button class="border border-gray-300 rounded-md py-2 hover:bg-gray-50">自然人憑證</button>
+          </div>
+
+          <div class="mt-8 text-xs text-gray-500 text-center">
+            還沒有帳號？ <a class="text-blue-600 hover:underline" href="#">免費試用 30 天</a>
+          </div>
+
+          <div class="wireframe-note mt-6" style="position: static; display: inline-block;">
+            <span class="annot-dot">A</span>SSO 整合：Google Workspace / Microsoft 365 / 自然人憑證（政府單位客戶常用）
+          </div>
+        </div>
+
+        <!-- Step 2: Multi-company picker -->
+        <div id="login-step2" style="display:none;">
+          <div class="text-2xl font-bold mb-1">選擇要進入的公司</div>
+          <div class="text-sm text-gray-500 mb-6">你的帳號隸屬於 3 家公司 / 4 個帳套</div>
+
+          <div class="space-y-3">
+            <div onclick="showScreen('dashboard')" class="border-2 border-blue-500 bg-blue-50 rounded-lg p-4 cursor-pointer hover:bg-blue-100">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-lg bg-blue-600 text-white flex items-center justify-center font-bold">燁</div>
+                  <div>
+                    <div class="font-semibold">燁達科技股份有限公司</div>
+                    <div class="text-xs text-gray-500">統編 12345678 · 2026 年度帳本 · 角色：會計主管</div>
+                  </div>
+                </div>
+                <span class="text-xs bg-blue-600 text-white px-2 py-0.5 rounded">最近使用</span>
+              </div>
+            </div>
+
+            <div class="border border-gray-200 rounded-lg p-4 cursor-pointer hover:bg-gray-50">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-lg bg-gray-400 text-white flex items-center justify-center font-bold">燁</div>
+                <div>
+                  <div class="font-semibold">燁達貿易有限公司</div>
+                  <div class="text-xs text-gray-500">統編 87654321 · 2026 年度帳本 · 角色：檢視者</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="border border-gray-200 rounded-lg p-4 cursor-pointer hover:bg-gray-50">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-lg bg-gray-400 text-white flex items-center justify-center font-bold">桑</div>
+                <div>
+                  <div class="font-semibold">Sancho Energy Inc. (US)</div>
+                  <div class="text-xs text-gray-500">EIN 88-1234567 · 角色：管理員</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button class="w-full mt-6 text-sm text-blue-600 hover:underline">+ 申請加入其他公司</button>
+
+          <div class="wireframe-note mt-6" style="position: static; display: inline-block;">
+            <span class="annot-dot">B</span>多租戶設計：一個 User 可跨多個 Tenant；每次切換需重新拉取對應公司資料、權限與 Audit log
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== Screen 2: Dashboard ===================== -->
+<section id="screen-dashboard" class="screen">
+  <div class="flex min-h-[800px]">
+
+    <!-- Sidebar -->
+    <aside class="w-56 bg-white border-r border-gray-200 p-3">
+      <div class="px-2 py-3">
+        <div class="text-xs text-gray-500 mb-1">當前公司</div>
+        <button class="w-full flex items-center justify-between gap-2 bg-gray-100 rounded-md px-2 py-1.5 hover:bg-gray-200">
+          <div class="flex items-center gap-2 min-w-0">
+            <div class="w-6 h-6 rounded bg-blue-600 text-white text-xs flex items-center justify-center font-bold flex-shrink-0">燁</div>
+            <div class="text-sm font-medium truncate">燁達科技 / 2026</div>
+          </div>
+          <span class="text-gray-400">▾</span>
+        </button>
+      </div>
+
+      <nav class="mt-4 space-y-1 text-sm">
+        <div class="px-3 py-2 rounded bg-blue-50 text-blue-700 font-medium flex items-center gap-2">📊 儀表板</div>
+        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer flex items-center gap-2" onclick="showScreen('invoice')">🧾 發票管理 <span class="ml-auto bg-red-500 text-white text-xs rounded-full px-1.5">12</span></div>
+        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer flex items-center gap-2">📒 傳票管理 <span class="ml-auto bg-orange-500 text-white text-xs rounded-full px-1.5">5</span></div>
+        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer flex items-center gap-2">💰 應收帳款</div>
+        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer flex items-center gap-2">💳 應付帳款</div>
+        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer flex items-center gap-2">📈 財務報表</div>
+        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer flex items-center gap-2" onclick="showScreen('ai')">✨ AI 助手 <span class="ai-pill text-xs rounded px-1.5 ml-auto">NEW</span></div>
+        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer flex items-center gap-2">⚙️ 設定</div>
+      </nav>
+
+      <div class="absolute bottom-3 left-3 w-52 border border-blue-200 bg-blue-50 rounded p-2 text-xs">
+        <div class="font-semibold text-blue-800">使用量：本月</div>
+        <div class="mt-1 text-blue-700">發票 OCR 432 / 1000 張</div>
+        <div class="w-full bg-blue-200 h-1.5 rounded mt-1"><div class="bg-blue-600 h-1.5 rounded" style="width:43%"></div></div>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="flex-1 p-6 bg-gray-50">
+
+      <!-- Top bar -->
+      <div class="flex items-center justify-between mb-6">
+        <div>
+          <div class="text-2xl font-bold">儀表板</div>
+          <div class="text-sm text-gray-500">2026 年 5 月 · 即時更新於 5 分鐘前</div>
+        </div>
+        <div class="flex items-center gap-3">
+          <button class="bg-white border border-gray-300 px-3 py-1.5 rounded-md text-sm flex items-center gap-1.5 hover:bg-gray-50">📅 本月</button>
+          <button class="bg-blue-600 text-white px-3 py-1.5 rounded-md text-sm flex items-center gap-1.5">＋ 新增傳票</button>
+          <div class="w-8 h-8 rounded-full bg-blue-200 text-blue-700 flex items-center justify-center font-semibold text-sm">E</div>
+        </div>
+      </div>
+
+      <!-- KPI cards -->
+      <div class="grid grid-cols-4 gap-4 mb-6">
+        <div class="bg-white p-4 rounded-lg border border-gray-200">
+          <div class="text-xs text-gray-500">本月應收 (AR)</div>
+          <div class="text-2xl font-bold mt-1">$ 2,840,250</div>
+          <div class="text-xs text-green-600 mt-1">↑ 12.3% vs 上月</div>
+          <div class="mt-2 text-xs text-orange-600">⚠️ 3 筆逾期 $420K</div>
+        </div>
+        <div class="bg-white p-4 rounded-lg border border-gray-200">
+          <div class="text-xs text-gray-500">本月應付 (AP)</div>
+          <div class="text-2xl font-bold mt-1">$ 1,653,800</div>
+          <div class="text-xs text-red-600 mt-1">↓ 4.1% vs 上月</div>
+          <div class="mt-2 text-xs text-gray-500">下週需付 $580K</div>
+        </div>
+        <div class="bg-white p-4 rounded-lg border border-gray-200">
+          <div class="text-xs text-gray-500">待處理發票</div>
+          <div class="text-2xl font-bold mt-1">12 張</div>
+          <div class="text-xs text-gray-500 mt-1">8 張 AI 已分錄完成</div>
+          <button onclick="showScreen('invoice')" class="mt-2 text-xs text-blue-600 hover:underline">→ 立即處理</button>
+        </div>
+        <div class="bg-white p-4 rounded-lg border border-gray-200">
+          <div class="text-xs text-gray-500">現金水位</div>
+          <div class="text-2xl font-bold mt-1">$ 5,210,400</div>
+          <div class="text-xs text-green-600 mt-1">健康 · 約 4.3 個月營運</div>
+          <div class="mt-2 text-xs text-gray-500">3 家銀行戶頭加總</div>
+        </div>
+      </div>
+
+      <!-- Mid section: chart + todo -->
+      <div class="grid grid-cols-3 gap-4 mb-6">
+        <!-- Chart -->
+        <div class="col-span-2 bg-white p-4 rounded-lg border border-gray-200">
+          <div class="flex items-center justify-between mb-3">
+            <div class="font-semibold">近 6 個月損益趨勢</div>
+            <select class="text-xs border border-gray-300 rounded px-2 py-1"><option>月度</option><option>季度</option></select>
+          </div>
+          <div class="h-48 flex items-end gap-6 px-2 border-b border-gray-100">
+            <div class="flex flex-col items-center flex-1">
+              <div class="flex gap-1 items-end h-40">
+                <div class="bar" style="height: 55%; background:#3b82f6;"></div>
+                <div class="bar" style="height: 35%; background:#fbbf24;"></div>
+              </div>
+              <div class="text-xs text-gray-500 mt-2">12 月</div>
+            </div>
+            <div class="flex flex-col items-center flex-1">
+              <div class="flex gap-1 items-end h-40">
+                <div class="bar" style="height: 60%; background:#3b82f6;"></div>
+                <div class="bar" style="height: 40%; background:#fbbf24;"></div>
+              </div>
+              <div class="text-xs text-gray-500 mt-2">1 月</div>
+            </div>
+            <div class="flex flex-col items-center flex-1">
+              <div class="flex gap-1 items-end h-40">
+                <div class="bar" style="height: 70%; background:#3b82f6;"></div>
+                <div class="bar" style="height: 38%; background:#fbbf24;"></div>
+              </div>
+              <div class="text-xs text-gray-500 mt-2">2 月</div>
+            </div>
+            <div class="flex flex-col items-center flex-1">
+              <div class="flex gap-1 items-end h-40">
+                <div class="bar" style="height: 65%; background:#3b82f6;"></div>
+                <div class="bar" style="height: 45%; background:#fbbf24;"></div>
+              </div>
+              <div class="text-xs text-gray-500 mt-2">3 月</div>
+            </div>
+            <div class="flex flex-col items-center flex-1">
+              <div class="flex gap-1 items-end h-40">
+                <div class="bar" style="height: 80%; background:#3b82f6;"></div>
+                <div class="bar" style="height: 50%; background:#fbbf24;"></div>
+              </div>
+              <div class="text-xs text-gray-500 mt-2">4 月</div>
+            </div>
+            <div class="flex flex-col items-center flex-1">
+              <div class="flex gap-1 items-end h-40">
+                <div class="bar" style="height: 90%; background:#3b82f6;"></div>
+                <div class="bar" style="height: 48%; background:#fbbf24;"></div>
+              </div>
+              <div class="text-xs text-gray-500 mt-2">5 月</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-4 mt-3 text-xs">
+            <div class="flex items-center gap-1.5"><div class="w-3 h-3 rounded bg-blue-500"></div>營收</div>
+            <div class="flex items-center gap-1.5"><div class="w-3 h-3 rounded bg-yellow-400"></div>成本</div>
+            <div class="ml-auto text-gray-500">毛利率 5 月：46.7%</div>
+          </div>
+        </div>
+
+        <!-- Todo list -->
+        <div class="bg-white p-4 rounded-lg border border-gray-200">
+          <div class="font-semibold mb-3">今日待辦</div>
+          <div class="space-y-3 text-sm">
+            <div class="flex items-start gap-2 p-2 rounded hover:bg-gray-50 cursor-pointer">
+              <div class="w-1.5 h-1.5 rounded-full bg-red-500 mt-2"></div>
+              <div class="flex-1">
+                <div>逾期應收：捷盈科技 $180,000</div>
+                <div class="text-xs text-gray-500">逾期 23 天 · 已寄催收信 2 次</div>
+              </div>
+            </div>
+            <div class="flex items-start gap-2 p-2 rounded hover:bg-gray-50 cursor-pointer">
+              <div class="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2"></div>
+              <div class="flex-1">
+                <div>5 筆傳票待你覆核</div>
+                <div class="text-xs text-gray-500">記帳員 林佳怡 提交</div>
+              </div>
+            </div>
+            <div class="flex items-start gap-2 p-2 rounded hover:bg-gray-50 cursor-pointer">
+              <div class="w-1.5 h-1.5 rounded-full bg-blue-500 mt-2"></div>
+              <div class="flex-1">
+                <div>8 張發票 OCR 完成待確認</div>
+                <div class="text-xs text-gray-500">AI 信心度平均 94%</div>
+              </div>
+            </div>
+            <div class="flex items-start gap-2 p-2 rounded hover:bg-gray-50 cursor-pointer">
+              <div class="w-1.5 h-1.5 rounded-full bg-purple-500 mt-2"></div>
+              <div class="flex-1">
+                <div>401 表 5/15 申報截止</div>
+                <div class="text-xs text-gray-500">系統將自動產生媒體申報檔</div>
+              </div>
+            </div>
+            <div class="flex items-start gap-2 p-2 rounded hover:bg-gray-50 cursor-pointer">
+              <div class="w-1.5 h-1.5 rounded-full bg-gray-400 mt-2"></div>
+              <div class="flex-1">
+                <div>本月銀行對帳尚未啟動</div>
+                <div class="text-xs text-gray-500">5 月 31 日前完成</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent transactions -->
+      <div class="bg-white p-4 rounded-lg border border-gray-200">
+        <div class="flex items-center justify-between mb-3">
+          <div class="font-semibold">最近 AI 自動分錄</div>
+          <a href="#" class="text-xs text-blue-600 hover:underline">查看全部 →</a>
+        </div>
+        <table class="w-full text-sm">
+          <thead class="text-xs text-gray-500 border-b border-gray-200">
+            <tr>
+              <th class="text-left py-2 font-medium">日期</th>
+              <th class="text-left py-2 font-medium">廠商</th>
+              <th class="text-left py-2 font-medium">摘要</th>
+              <th class="text-left py-2 font-medium">AI 推薦科目</th>
+              <th class="text-right py-2 font-medium">金額</th>
+              <th class="text-center py-2 font-medium">信心度</th>
+              <th class="text-center py-2 font-medium">狀態</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="border-b border-gray-100 hover:bg-gray-50">
+              <td class="py-2.5">05/12</td>
+              <td>台灣大哥大</td>
+              <td>4G 企業方案月租</td>
+              <td><span class="bg-blue-50 text-blue-700 px-2 py-0.5 rounded text-xs">通訊費</span></td>
+              <td class="text-right">$ 12,800</td>
+              <td class="text-center"><span class="text-green-600 font-medium">98%</span></td>
+              <td class="text-center"><span class="bg-green-100 text-green-700 px-2 py-0.5 rounded text-xs">已過帳</span></td>
+            </tr>
+            <tr class="border-b border-gray-100 hover:bg-gray-50">
+              <td class="py-2.5">05/12</td>
+              <td>聯邦快遞</td>
+              <td>樣品國際快遞</td>
+              <td><span class="bg-blue-50 text-blue-700 px-2 py-0.5 rounded text-xs">運費</span></td>
+              <td class="text-right">$ 3,250</td>
+              <td class="text-center"><span class="text-green-600 font-medium">96%</span></td>
+              <td class="text-center"><span class="bg-green-100 text-green-700 px-2 py-0.5 rounded text-xs">已過帳</span></td>
+            </tr>
+            <tr class="border-b border-gray-100 hover:bg-gray-50">
+              <td class="py-2.5">05/11</td>
+              <td>欣旺水電行</td>
+              <td>辦公室冷氣維修</td>
+              <td><span class="bg-yellow-50 text-yellow-700 px-2 py-0.5 rounded text-xs">修繕費 ?</span></td>
+              <td class="text-right">$ 8,500</td>
+              <td class="text-center"><span class="text-orange-600 font-medium">72%</span></td>
+              <td class="text-center"><span class="bg-orange-100 text-orange-700 px-2 py-0.5 rounded text-xs">待確認</span></td>
+            </tr>
+            <tr class="hover:bg-gray-50">
+              <td class="py-2.5">05/11</td>
+              <td>蝦皮購物</td>
+              <td>採購文具雜支 12 項</td>
+              <td><span class="bg-blue-50 text-blue-700 px-2 py-0.5 rounded text-xs">文具用品</span></td>
+              <td class="text-right">$ 1,580</td>
+              <td class="text-center"><span class="text-green-600 font-medium">92%</span></td>
+              <td class="text-center"><span class="bg-green-100 text-green-700 px-2 py-0.5 rounded text-xs">已過帳</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="wireframe-note mt-6" style="position: static; display: inline-block;">
+        <span class="annot-dot">C</span>Dashboard 設計重點：所有 KPI 卡片皆可下鑽 (drill-down) 到對應模組；待辦清單由系統與 AI 共同產生
+      </div>
+
+    </main>
+  </div>
+</section>
+
+<!-- ===================== Screen 3: Invoice Upload + OCR ===================== -->
+<section id="screen-invoice" class="screen">
+  <div class="flex min-h-[800px]">
+
+    <!-- Sidebar (same structure, simplified) -->
+    <aside class="w-56 bg-white border-r border-gray-200 p-3">
+      <div class="px-2 py-3">
+        <button class="w-full flex items-center justify-between gap-2 bg-gray-100 rounded-md px-2 py-1.5">
+          <div class="flex items-center gap-2"><div class="w-6 h-6 rounded bg-blue-600 text-white text-xs flex items-center justify-center font-bold">燁</div><div class="text-sm font-medium">燁達科技 / 2026</div></div>
+          <span class="text-gray-400">▾</span>
+        </button>
+      </div>
+      <nav class="mt-4 space-y-1 text-sm">
+        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer" onclick="showScreen('dashboard')">📊 儀表板</div>
+        <div class="px-3 py-2 rounded bg-blue-50 text-blue-700 font-medium">🧾 發票管理</div>
+        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer">📒 傳票管理</div>
+        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer">💰 應收帳款</div>
+        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer">💳 應付帳款</div>
+        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer">📈 財務報表</div>
+        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer" onclick="showScreen('ai')">✨ AI 助手</div>
+        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer">⚙️ 設定</div>
+      </nav>
+    </aside>
+
+    <!-- Main -->
+    <main class="flex-1 p-6 bg-gray-50">
+
+      <!-- Top -->
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <div class="text-2xl font-bold">發票管理 / OCR 處理中心</div>
+          <div class="text-sm text-gray-500">支援台灣電子發票 API、紙本發票拍照、PDF 批次上傳</div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button class="border border-gray-300 bg-white px-3 py-1.5 rounded text-sm">⇣ 匯出</button>
+          <button class="bg-blue-600 text-white px-3 py-1.5 rounded text-sm">＋ 手動建立發票</button>
+        </div>
+      </div>
+
+      <!-- Tabs by source -->
+      <div class="flex gap-1 mb-4 text-sm border-b border-gray-200">
+        <div class="px-4 py-2 border-b-2 border-blue-600 text-blue-700 font-medium">全部 (124)</div>
+        <div class="px-4 py-2 text-gray-500 hover:text-gray-800 cursor-pointer">財政部電子發票 (98)</div>
+        <div class="px-4 py-2 text-gray-500 hover:text-gray-800 cursor-pointer">紙本上傳 (18)</div>
+        <div class="px-4 py-2 text-gray-500 hover:text-gray-800 cursor-pointer">手動輸入 (8)</div>
+      </div>
+
+      <!-- Upload zone -->
+      <div class="bg-white border-2 border-dashed border-blue-300 rounded-lg p-6 mb-4 text-center hover:bg-blue-50 cursor-pointer">
+        <div class="text-3xl mb-2">📤</div>
+        <div class="font-medium">拖放發票檔案到此處上傳</div>
+        <div class="text-sm text-gray-500 mt-1">支援 PDF、JPG、PNG、HEIC，最多一次 50 張，單檔 ≤ 10MB</div>
+        <button class="mt-3 bg-blue-600 text-white px-4 py-1.5 rounded text-sm">選擇檔案</button>
+        <div class="text-xs text-gray-400 mt-3">或從財政部 API 自動同步 · <a class="text-blue-600 underline" href="#">已設定，每 10 分鐘同步一次</a></div>
+      </div>
+
+      <!-- Split: list + detail -->
+      <div class="grid grid-cols-5 gap-4">
+
+        <!-- Invoice list -->
+        <div class="col-span-2 bg-white rounded-lg border border-gray-200">
+          <div class="p-3 border-b border-gray-200 flex items-center justify-between">
+            <div class="text-sm font-semibold">發票清單</div>
+            <select class="text-xs border border-gray-300 rounded px-2 py-1">
+              <option>狀態：全部</option>
+              <option>OCR 處理中</option>
+              <option>待確認</option>
+              <option>已過帳</option>
+            </select>
+          </div>
+
+          <div class="divide-y divide-gray-100 max-h-[600px] overflow-y-auto">
+            <!-- Item 1 selected -->
+            <div class="p-3 bg-blue-50 border-l-4 border-blue-600 cursor-pointer">
+              <div class="flex items-center justify-between">
+                <div class="text-sm font-medium">欣旺水電行</div>
+                <span class="bg-orange-100 text-orange-700 text-xs px-1.5 py-0.5 rounded">待確認</span>
+              </div>
+              <div class="text-xs text-gray-500 mt-0.5">AB-12345678 · 2026/05/11 · 紙本</div>
+              <div class="flex items-center justify-between mt-1">
+                <div class="text-sm font-semibold">$ 8,500</div>
+                <span class="text-xs text-orange-600">AI 信心度 72%</span>
+              </div>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="p-3 hover:bg-gray-50 cursor-pointer">
+              <div class="flex items-center justify-between">
+                <div class="text-sm font-medium">中華電信</div>
+                <span class="bg-green-100 text-green-700 text-xs px-1.5 py-0.5 rounded">已過帳</span>
+              </div>
+              <div class="text-xs text-gray-500 mt-0.5">CD-87654321 · 2026/05/10 · 電子發票</div>
+              <div class="flex items-center justify-between mt-1">
+                <div class="text-sm">$ 6,300</div>
+                <span class="text-xs text-green-600">AI 信心度 98%</span>
+              </div>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="p-3 hover:bg-gray-50 cursor-pointer">
+              <div class="flex items-center justify-between">
+                <div class="text-sm font-medium">統一超商 (員工差旅)</div>
+                <span class="bg-blue-100 text-blue-700 text-xs px-1.5 py-0.5 rounded">OCR處理中</span>
+              </div>
+              <div class="text-xs text-gray-500 mt-0.5">已上傳 12 秒前 · 拍照</div>
+              <div class="flex items-center mt-1">
+                <div class="w-full bg-gray-200 h-1 rounded"><div class="bg-blue-500 h-1 rounded" style="width:60%"></div></div>
+              </div>
+            </div>
+
+            <!-- Item 4 -->
+            <div class="p-3 hover:bg-gray-50 cursor-pointer">
+              <div class="flex items-center justify-between">
+                <div class="text-sm font-medium">聯華食品</div>
+                <span class="bg-red-100 text-red-700 text-xs px-1.5 py-0.5 rounded">異常</span>
+              </div>
+              <div class="text-xs text-gray-500 mt-0.5">EF-11223344 · 2026/05/10</div>
+              <div class="flex items-center justify-between mt-1">
+                <div class="text-sm">$ 45,200</div>
+                <span class="text-xs text-red-600">疑似重複入帳</span>
+              </div>
+            </div>
+
+            <!-- Item 5 -->
+            <div class="p-3 hover:bg-gray-50 cursor-pointer">
+              <div class="flex items-center justify-between">
+                <div class="text-sm font-medium">蝦皮購物</div>
+                <span class="bg-green-100 text-green-700 text-xs px-1.5 py-0.5 rounded">已過帳</span>
+              </div>
+              <div class="text-xs text-gray-500 mt-0.5">GH-99887766 · 2026/05/09</div>
+              <div class="flex items-center justify-between mt-1">
+                <div class="text-sm">$ 1,580</div>
+                <span class="text-xs text-green-600">AI 信心度 92%</span>
+              </div>
+            </div>
+
+            <!-- Item 6 -->
+            <div class="p-3 hover:bg-gray-50 cursor-pointer">
+              <div class="flex items-center justify-between">
+                <div class="text-sm font-medium">台灣大車隊</div>
+                <span class="bg-green-100 text-green-700 text-xs px-1.5 py-0.5 rounded">已過帳</span>
+              </div>
+              <div class="text-xs text-gray-500 mt-0.5">IJ-66554433 · 2026/05/08</div>
+              <div class="flex items-center justify-between mt-1">
+                <div class="text-sm">$ 480</div>
+                <span class="text-xs text-green-600">AI 信心度 95%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Detail / OCR review -->
+        <div class="col-span-3 bg-white rounded-lg border border-gray-200 p-4">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <div class="font-semibold">OCR 結果確認</div>
+              <div class="text-xs text-gray-500">逐欄與發票原圖比對，AI 已預填，請覆核後送出分錄</div>
+            </div>
+            <div class="flex items-center gap-2 text-xs">
+              <span class="bg-orange-100 text-orange-700 px-2 py-0.5 rounded font-medium">整體信心度 72%</span>
+              <button class="text-blue-600 hover:underline">重新跑 OCR</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <!-- Image -->
+            <div>
+              <div class="bg-gray-100 border border-gray-300 rounded h-72 flex items-center justify-center text-gray-400 text-sm relative overflow-hidden">
+                <div class="absolute inset-0 bg-white">
+                  <div class="p-3 text-xs">
+                    <div class="text-center font-bold text-base mb-2">統一發票</div>
+                    <div class="flex justify-between mb-1">
+                      <div>欣旺水電行</div>
+                      <div>AB-12345678</div>
+                    </div>
+                    <div class="text-gray-500 mb-2">統編 23456789</div>
+                    <div class="border-t border-b border-gray-300 py-1 my-1">
+                      <div class="flex justify-between"><div>冷氣維修工資</div><div>5,000</div></div>
+                      <div class="flex justify-between"><div>R32 冷媒補充</div><div>3,095</div></div>
+                    </div>
+                    <div class="flex justify-between"><div>小計</div><div>8,095</div></div>
+                    <div class="flex justify-between"><div>稅額 (5%)</div><div>405</div></div>
+                    <div class="flex justify-between font-bold border-t border-gray-300 mt-1 pt-1"><div>總計</div><div>8,500</div></div>
+                    <div class="text-center text-gray-400 mt-3">2026/05/11</div>
+                  </div>
+                </div>
+                <!-- bounding box overlay -->
+                <div class="absolute" style="top:30%; left:10%; width:80%; height:8%; border:1.5px solid #f59e0b;"></div>
+              </div>
+              <div class="flex gap-1 mt-2 text-xs">
+                <button class="border border-gray-300 px-2 py-1 rounded">⟲</button>
+                <button class="border border-gray-300 px-2 py-1 rounded">＋ 放大</button>
+                <button class="border border-gray-300 px-2 py-1 rounded">－ 縮小</button>
+                <button class="border border-gray-300 px-2 py-1 rounded">⤓ 下載</button>
+              </div>
+            </div>
+
+            <!-- Fields -->
+            <div class="space-y-2.5 text-sm">
+              <div>
+                <label class="text-xs text-gray-500">發票號碼 <span class="text-green-600">99%</span></label>
+                <input class="w-full px-2 py-1.5 border border-gray-300 rounded" value="AB-12345678">
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="text-xs text-gray-500">發票日期</label>
+                  <input class="w-full px-2 py-1.5 border border-gray-300 rounded" value="2026-05-11">
+                </div>
+                <div>
+                  <label class="text-xs text-gray-500">發票類型</label>
+                  <select class="w-full px-2 py-1.5 border border-gray-300 rounded">
+                    <option>三聯式</option>
+                    <option>二聯式</option>
+                    <option>收銀機</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label class="text-xs text-gray-500">廠商名稱</label>
+                <input class="w-full px-2 py-1.5 border border-gray-300 rounded" value="欣旺水電行">
+              </div>
+              <div>
+                <label class="text-xs text-gray-500">廠商統編 <span class="text-orange-600">68%</span></label>
+                <input class="w-full px-2 py-1.5 border border-orange-400 bg-orange-50 rounded" value="23456789">
+              </div>
+              <div class="grid grid-cols-3 gap-2">
+                <div>
+                  <label class="text-xs text-gray-500">未稅金額</label>
+                  <input class="w-full px-2 py-1.5 border border-gray-300 rounded text-right" value="8,095">
+                </div>
+                <div>
+                  <label class="text-xs text-gray-500">稅額</label>
+                  <input class="w-full px-2 py-1.5 border border-gray-300 rounded text-right" value="405">
+                </div>
+                <div>
+                  <label class="text-xs text-gray-500">總計</label>
+                  <input class="w-full px-2 py-1.5 border border-gray-300 rounded text-right font-semibold" value="8,500">
+                </div>
+              </div>
+
+              <!-- AI suggestion box -->
+              <div class="border border-purple-200 bg-purple-50 rounded-lg p-3 mt-2">
+                <div class="flex items-center justify-between mb-2">
+                  <div class="text-xs font-semibold text-purple-800">✨ AI 推薦會計分錄</div>
+                  <span class="text-xs text-orange-600 font-medium">信心度 72%</span>
+                </div>
+                <table class="w-full text-xs">
+                  <thead class="text-gray-500">
+                    <tr><th class="text-left py-1">科目</th><th class="text-right">借方</th><th class="text-right">貸方</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="py-1">
+                        <select class="border border-purple-300 rounded px-1 py-0.5 bg-white text-xs">
+                          <option>6322 修繕費</option>
+                          <option>1641 機器設備</option>
+                          <option>6210 文具用品</option>
+                        </select>
+                      </td>
+                      <td class="text-right">8,095</td>
+                      <td class="text-right">—</td>
+                    </tr>
+                    <tr>
+                      <td class="py-1">1311 進項稅額</td>
+                      <td class="text-right">405</td>
+                      <td class="text-right">—</td>
+                    </tr>
+                    <tr>
+                      <td class="py-1">2101 應付帳款 – 欣旺水電行</td>
+                      <td class="text-right">—</td>
+                      <td class="text-right">8,500</td>
+                    </tr>
+                  </tbody>
+                </table>
+                <div class="text-xs text-purple-700 mt-2 italic">
+                  ⚠️ 此筆 AI 在「修繕費」與「機器設備」之間猶豫。8,500 元 < 你設定的資本化門檻 ($50,000)，建議列費用。
+                </div>
+              </div>
+
+              <div class="flex gap-2 pt-2">
+                <button class="flex-1 bg-blue-600 text-white py-2 rounded text-sm font-medium">✓ 確認分錄並過帳</button>
+                <button class="border border-gray-300 px-3 py-2 rounded text-sm">存草稿</button>
+                <button class="border border-red-300 text-red-600 px-3 py-2 rounded text-sm">退回</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="wireframe-note mt-6" style="position: static; display: inline-block;">
+        <span class="annot-dot">D</span>OCR 設計重點：每個欄位皆顯示「該欄位獨立信心度」；低信心欄位 (&lt;80%) 醒目標示；AI 學習客戶修正後自動進入下次模型微調管道
+      </div>
+
+    </main>
+  </div>
+</section>
+
+<!-- ===================== Screen 4: AI Accounting Assistant ===================== -->
+<section id="screen-ai" class="screen">
+  <div class="flex min-h-[800px]">
+
+    <!-- Sidebar (main app) -->
+    <aside class="w-56 bg-white border-r border-gray-200 p-3">
+      <div class="px-2 py-3">
+        <button class="w-full flex items-center justify-between gap-2 bg-gray-100 rounded-md px-2 py-1.5">
+          <div class="flex items-center gap-2"><div class="w-6 h-6 rounded bg-blue-600 text-white text-xs flex items-center justify-center font-bold">燁</div><div class="text-sm font-medium">燁達科技 / 2026</div></div>
+          <span class="text-gray-400">▾</span>
+        </button>
+      </div>
+      <nav class="mt-4 space-y-1 text-sm">
+        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer" onclick="showScreen('dashboard')">📊 儀表板</div>
+        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer" onclick="showScreen('invoice')">🧾 發票管理</div>
+        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer">📒 傳票管理</div>
+        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer">💰 應收帳款</div>
+        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer">💳 應付帳款</div>
+        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer">📈 財務報表</div>
+        <div class="px-3 py-2 rounded bg-blue-50 text-blue-700 font-medium">✨ AI 助手</div>
+        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer">⚙️ 設定</div>
+      </nav>
+    </aside>
+
+    <!-- Conversations sidebar -->
+    <aside class="w-60 bg-gray-50 border-r border-gray-200 p-3">
+      <button class="w-full bg-blue-600 text-white py-2 rounded text-sm font-medium mb-3">＋ 新對話</button>
+      <div class="text-xs text-gray-500 font-medium mb-2">最近</div>
+      <div class="space-y-1 text-sm">
+        <div class="p-2 rounded bg-white border border-blue-200 cursor-pointer">
+          <div class="font-medium truncate">本月損益分析</div>
+          <div class="text-xs text-gray-500">5 分鐘前</div>
+        </div>
+        <div class="p-2 rounded hover:bg-white cursor-pointer">
+          <div class="truncate">逾期應收帳款盤點</div>
+          <div class="text-xs text-gray-400">昨天</div>
+        </div>
+        <div class="p-2 rounded hover:bg-white cursor-pointer">
+          <div class="truncate">員工差旅費分類規則</div>
+          <div class="text-xs text-gray-400">3 天前</div>
+        </div>
+        <div class="p-2 rounded hover:bg-white cursor-pointer">
+          <div class="truncate">2025 年度結轉檢查</div>
+          <div class="text-xs text-gray-400">2 週前</div>
+        </div>
+      </div>
+
+      <div class="mt-6 text-xs text-gray-500 font-medium mb-2">快捷指令</div>
+      <div class="space-y-1 text-xs">
+        <div class="p-2 bg-white rounded border border-gray-200 cursor-pointer hover:border-blue-300">📊 產生本月損益報表</div>
+        <div class="p-2 bg-white rounded border border-gray-200 cursor-pointer hover:border-blue-300">💰 列出逾期客戶</div>
+        <div class="p-2 bg-white rounded border border-gray-200 cursor-pointer hover:border-blue-300">🧾 找出今日尚未入帳發票</div>
+        <div class="p-2 bg-white rounded border border-gray-200 cursor-pointer hover:border-blue-300">📅 401 表預覽</div>
+      </div>
+    </aside>
+
+    <!-- Chat -->
+    <main class="flex-1 flex flex-col bg-white">
+      <div class="p-4 border-b border-gray-200 flex items-center justify-between">
+        <div>
+          <div class="font-semibold flex items-center gap-2">
+            <div class="w-7 h-7 rounded-lg ai-pill flex items-center justify-center">✨</div>
+            AI 財務助手 · 燁達科技
+          </div>
+          <div class="text-xs text-gray-500">能查閱：本公司所有 2024-2026 帳本、傳票、發票、報表</div>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          <button class="border border-gray-300 px-2 py-1 rounded">⤓ 匯出對話</button>
+          <button class="border border-gray-300 px-2 py-1 rounded">🛡 隱私設定</button>
+        </div>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-6 space-y-6">
+        <!-- User message -->
+        <div class="flex justify-end">
+          <div class="max-w-2xl bg-blue-600 text-white px-4 py-3 rounded-2xl rounded-tr-sm">
+            上個月 (4 月) 的毛利率是多少？跟去年同期比怎麼樣？
+          </div>
+        </div>
+
+        <!-- AI message -->
+        <div class="flex gap-3">
+          <div class="w-8 h-8 rounded-lg ai-pill flex items-center justify-center flex-shrink-0">✨</div>
+          <div class="max-w-3xl">
+            <div class="bg-gray-100 px-4 py-3 rounded-2xl rounded-tl-sm">
+              <div>2026 年 4 月的毛利率為 <b>46.7%</b>，相較 2025 年 4 月的 41.2%，<b>提升了 5.5 個百分點</b>，主要原因是原物料成本下降約 8%。</div>
+
+              <!-- mini chart -->
+              <div class="mt-3 bg-white rounded p-3 border border-gray-200">
+                <div class="text-xs font-medium mb-2">毛利率比較</div>
+                <div class="space-y-2 text-xs">
+                  <div class="flex items-center gap-2">
+                    <div class="w-16">2025/04</div>
+                    <div class="flex-1 bg-gray-100 rounded h-5 relative"><div class="bg-gray-400 h-5 rounded flex items-center px-2 text-white text-xs" style="width:41.2%">41.2%</div></div>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <div class="w-16">2026/04</div>
+                    <div class="flex-1 bg-gray-100 rounded h-5 relative"><div class="bg-blue-600 h-5 rounded flex items-center px-2 text-white text-xs" style="width:46.7%">46.7%</div></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-3 text-sm">
+                以下幾個發現你可能會關心：
+                <ul class="list-disc pl-5 mt-1.5 space-y-1">
+                  <li>銅原料採購單價自 2025/10 起下降 8.3%，貢獻最大</li>
+                  <li>運費 (海運) 略升 2.1%，部分抵銷成本下降</li>
+                  <li>產品 A 線毛利提升 7.2%、產品 B 線毛利下降 1.4%</li>
+                </ul>
+              </div>
+
+              <!-- Source citations -->
+              <div class="mt-3 flex flex-wrap gap-1.5 text-xs">
+                <span class="bg-white border border-gray-300 px-2 py-0.5 rounded">📊 損益表 2026-04</span>
+                <span class="bg-white border border-gray-300 px-2 py-0.5 rounded">📊 損益表 2025-04</span>
+                <span class="bg-white border border-gray-300 px-2 py-0.5 rounded">📒 傳票 #J20260401–J20260430</span>
+              </div>
+            </div>
+
+            <div class="mt-2 flex gap-1.5 text-xs text-gray-500">
+              <button class="hover:bg-gray-100 px-2 py-1 rounded">👍</button>
+              <button class="hover:bg-gray-100 px-2 py-1 rounded">👎</button>
+              <button class="hover:bg-gray-100 px-2 py-1 rounded">📋 複製</button>
+              <button class="hover:bg-gray-100 px-2 py-1 rounded">↻ 重新生成</button>
+              <button class="hover:bg-gray-100 px-2 py-1 rounded text-blue-600">→ 加入今日報告</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- User message 2 -->
+        <div class="flex justify-end">
+          <div class="max-w-2xl bg-blue-600 text-white px-4 py-3 rounded-2xl rounded-tr-sm">
+            幫我列出產品 B 線本月的所有訂單，並標出哪幾筆毛利率特別低
+          </div>
+        </div>
+
+        <!-- AI message 2 with table -->
+        <div class="flex gap-3">
+          <div class="w-8 h-8 rounded-lg ai-pill flex items-center justify-center flex-shrink-0">✨</div>
+          <div class="max-w-3xl">
+            <div class="bg-gray-100 px-4 py-3 rounded-2xl rounded-tl-sm">
+              <div>2026 年 5 月產品 B 線共 14 筆訂單，以下是毛利率明細，<b>3 筆毛利率低於 20%（紅色標示）</b>：</div>
+
+              <div class="mt-3 bg-white rounded border border-gray-200 overflow-hidden">
+                <table class="w-full text-xs">
+                  <thead class="bg-gray-50 text-gray-500">
+                    <tr>
+                      <th class="text-left p-2">訂單號</th>
+                      <th class="text-left p-2">客戶</th>
+                      <th class="text-right p-2">營收</th>
+                      <th class="text-right p-2">成本</th>
+                      <th class="text-right p-2">毛利率</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-gray-100">
+                    <tr class="bg-red-50">
+                      <td class="p-2">SO-26050008</td>
+                      <td>東方電子</td>
+                      <td class="text-right">$ 120,000</td>
+                      <td class="text-right">$ 102,000</td>
+                      <td class="text-right text-red-600 font-medium">15.0%</td>
+                    </tr>
+                    <tr class="bg-red-50">
+                      <td class="p-2">SO-26050012</td>
+                      <td>捷盈科技</td>
+                      <td class="text-right">$ 85,000</td>
+                      <td class="text-right">$ 70,500</td>
+                      <td class="text-right text-red-600 font-medium">17.1%</td>
+                    </tr>
+                    <tr class="bg-red-50">
+                      <td class="p-2">SO-26050014</td>
+                      <td>東方電子</td>
+                      <td class="text-right">$ 95,000</td>
+                      <td class="text-right">$ 76,500</td>
+                      <td class="text-right text-red-600 font-medium">19.5%</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2">SO-26050003</td>
+                      <td>世豐科技</td>
+                      <td class="text-right">$ 110,000</td>
+                      <td class="text-right">$ 75,000</td>
+                      <td class="text-right">31.8%</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2 text-gray-400" colspan="5">… 還有 10 筆，<a href="#" class="text-blue-600 underline">展開全部</a></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="mt-3 text-sm">
+                <b>注意：</b>「東方電子」獨佔 3 筆低毛利訂單中的 2 筆，建議調整客戶議價策略，或將其轉至產品 A 線。需要我幫你產生一份給業務主管的簡報嗎？
+              </div>
+            </div>
+
+            <div class="mt-2 flex gap-1.5 text-xs">
+              <button class="bg-blue-50 text-blue-700 border border-blue-200 px-3 py-1 rounded">→ 產生業務簡報</button>
+              <button class="bg-gray-50 border border-gray-200 px-3 py-1 rounded">→ 匯出 Excel</button>
+              <button class="bg-gray-50 border border-gray-200 px-3 py-1 rounded">→ 寄信給業務主管</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Composer -->
+      <div class="p-4 border-t border-gray-200">
+        <div class="flex gap-2 mb-2 text-xs">
+          <button class="bg-gray-100 hover:bg-gray-200 px-3 py-1 rounded">💡 找出異常傳票</button>
+          <button class="bg-gray-100 hover:bg-gray-200 px-3 py-1 rounded">📊 本月損益表</button>
+          <button class="bg-gray-100 hover:bg-gray-200 px-3 py-1 rounded">💰 列出逾期應收</button>
+          <button class="bg-gray-100 hover:bg-gray-200 px-3 py-1 rounded">📅 申報期截止日</button>
+        </div>
+        <div class="flex items-end gap-2 border border-gray-300 rounded-xl p-2 focus-within:border-blue-500">
+          <button class="text-gray-400 hover:text-gray-600">📎</button>
+          <textarea class="flex-1 resize-none outline-none px-2 py-1 text-sm" rows="2" placeholder="問我任何財務問題，例如：「上個月哪個費用科目超支最多？」"></textarea>
+          <button class="bg-blue-600 text-white px-4 py-1.5 rounded-lg text-sm">送出</button>
+        </div>
+        <div class="text-xs text-gray-400 mt-2 text-center">AI 可能會出錯。重要的財務決策請務必與會計師覆核。對話紀錄保留 90 天。</div>
+      </div>
+    </main>
+
+    <!-- Right context -->
+    <aside class="w-64 bg-gray-50 border-l border-gray-200 p-4">
+      <div class="text-xs font-semibold text-gray-700 mb-2">本對話資料來源</div>
+      <div class="space-y-2 text-xs">
+        <div class="bg-white border border-gray-200 rounded p-2">
+          <div class="font-medium">損益表</div>
+          <div class="text-gray-500">2024-01 ~ 2026-05</div>
+        </div>
+        <div class="bg-white border border-gray-200 rounded p-2">
+          <div class="font-medium">傳票主檔</div>
+          <div class="text-gray-500">42,318 筆</div>
+        </div>
+        <div class="bg-white border border-gray-200 rounded p-2">
+          <div class="font-medium">客戶/廠商</div>
+          <div class="text-gray-500">827 筆</div>
+        </div>
+        <div class="bg-white border border-gray-200 rounded p-2">
+          <div class="font-medium">產品/SKU</div>
+          <div class="text-gray-500">204 筆</div>
+        </div>
+      </div>
+
+      <div class="text-xs font-semibold text-gray-700 mt-6 mb-2">權限說明</div>
+      <div class="text-xs text-gray-600 bg-white border border-gray-200 rounded p-2 leading-relaxed">
+        AI 助手僅能存取你 (evan.chen) 在「燁達科技」內權限可見的資料。跨公司資料不會混淆。所有查詢已記入稽核日誌。
+      </div>
+
+      <div class="wireframe-note mt-6" style="position: static; display: inline-block;">
+        <span class="annot-dot">E</span>AI 設計關鍵：每筆 AI 回答都需顯示「資料來源」與「權限範圍」，符合會計法規追溯需求
+      </div>
+    </aside>
+
+  </div>
+</section>
+
+<!-- ===================== Screen 5: Voucher / Journal Management ===================== -->
+<section id="screen-voucher" class="screen">
+  <div class="flex min-h-[800px]">
+
+    <!-- Sidebar -->
+    <aside class="w-56 bg-white border-r border-gray-200 p-3">
+      <div class="px-2 py-3">
+        <button class="w-full flex items-center justify-between gap-2 bg-gray-100 rounded-md px-2 py-1.5">
+          <div class="flex items-center gap-2"><div class="w-6 h-6 rounded bg-blue-600 text-white text-xs flex items-center justify-center font-bold">燁</div><div class="text-sm font-medium">燁達科技 / 2026</div></div>
+          <span class="text-gray-400">▾</span>
+        </button>
+      </div>
+      <nav class="mt-4 space-y-1 text-sm">
+        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer" onclick="showScreen('dashboard')">📊 儀表板</div>
+        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer" onclick="showScreen('invoice')">🧾 發票管理</div>
+        <div class="px-3 py-2 rounded bg-blue-50 text-blue-700 font-medium">📒 傳票管理</div>
+        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer">💰 應收帳款</div>
+        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer">💳 應付帳款</div>
+        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer" onclick="showScreen('report')">📈 財務報表</div>
+        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer" onclick="showScreen('ai')">✨ AI 助手</div>
+        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer" onclick="showScreen('settings')">⚙️ 設定</div>
+      </nav>
+    </aside>
+
+    <!-- Main -->
+    <main class="flex-1 p-6 bg-gray-50">
+
+      <!-- Top -->
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <div class="text-2xl font-bold">傳票管理</div>
+          <div class="text-sm text-gray-500">2026 年 5 月 · 共 218 筆傳票 · 5 筆待覆核</div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button class="border border-gray-300 bg-white px-3 py-1.5 rounded text-sm">⇣ 匯出</button>
+          <button class="border border-gray-300 bg-white px-3 py-1.5 rounded text-sm">⤒ 匯入 (Excel)</button>
+          <button class="ai-pill px-3 py-1.5 rounded text-sm">✨ AI 建立傳票</button>
+          <button class="bg-blue-600 text-white px-3 py-1.5 rounded text-sm">＋ 新增傳票</button>
+        </div>
+      </div>
+
+      <!-- Stats row -->
+      <div class="grid grid-cols-5 gap-3 mb-4">
+        <div class="bg-white border border-gray-200 rounded-lg p-3">
+          <div class="text-xs text-gray-500">本月傳票</div>
+          <div class="text-xl font-bold mt-0.5">218 筆</div>
+          <div class="text-xs text-gray-500 mt-0.5">借貸合計 $ 14.2M</div>
+        </div>
+        <div class="bg-white border border-orange-200 rounded-lg p-3">
+          <div class="text-xs text-orange-600">待覆核</div>
+          <div class="text-xl font-bold mt-0.5 text-orange-600">5 筆</div>
+          <div class="text-xs text-gray-500 mt-0.5">最早等待 2 天</div>
+        </div>
+        <div class="bg-white border border-gray-200 rounded-lg p-3">
+          <div class="text-xs text-gray-500">已過帳</div>
+          <div class="text-xl font-bold mt-0.5 text-green-600">210 筆</div>
+          <div class="text-xs text-gray-500 mt-0.5">96.3%</div>
+        </div>
+        <div class="bg-white border border-gray-200 rounded-lg p-3">
+          <div class="text-xs text-gray-500">草稿</div>
+          <div class="text-xl font-bold mt-0.5 text-gray-500">3 筆</div>
+          <div class="text-xs text-gray-500 mt-0.5">林佳怡 編輯中</div>
+        </div>
+        <div class="bg-white border border-red-200 rounded-lg p-3">
+          <div class="text-xs text-red-600">AI 偵測異常</div>
+          <div class="text-xl font-bold mt-0.5 text-red-600">2 筆</div>
+          <div class="text-xs text-gray-500 mt-0.5">疑似重複/金額異常</div>
+        </div>
+      </div>
+
+      <!-- Filter bar -->
+      <div class="bg-white border border-gray-200 rounded-lg p-3 mb-4 flex items-center gap-2 text-sm flex-wrap">
+        <span class="text-xs text-gray-500">篩選：</span>
+        <select class="border border-gray-300 rounded px-2 py-1 text-xs">
+          <option>狀態：全部</option><option>草稿</option><option>待覆核</option><option>已過帳</option><option>已沖銷</option>
+        </select>
+        <select class="border border-gray-300 rounded px-2 py-1 text-xs">
+          <option>傳票類型：全部</option><option>現金收入</option><option>現金支出</option><option>轉帳傳票</option><option>結轉/調整</option>
+        </select>
+        <select class="border border-gray-300 rounded px-2 py-1 text-xs">
+          <option>會計科目：全部</option><option>4101 銷貨收入</option><option>5101 銷貨成本</option><option>6322 修繕費</option>
+        </select>
+        <input class="border border-gray-300 rounded px-2 py-1 text-xs w-32" placeholder="📅 2026/05/01 ~ 05/13">
+        <input class="border border-gray-300 rounded px-2 py-1 text-xs flex-1 min-w-[160px]" placeholder="🔍 搜尋摘要、廠商、金額、傳票編號...">
+        <button class="text-xs text-blue-600 hover:underline">清除</button>
+        <span class="ml-auto text-xs text-gray-500">已選 0 筆 · </span>
+        <button class="text-xs border border-gray-300 px-2 py-1 rounded">批次覆核</button>
+        <button class="text-xs border border-gray-300 px-2 py-1 rounded">批次過帳</button>
+      </div>
+
+      <!-- Split: list + detail -->
+      <div class="grid grid-cols-5 gap-4">
+
+        <!-- List -->
+        <div class="col-span-2 bg-white rounded-lg border border-gray-200">
+          <table class="w-full text-xs">
+            <thead class="bg-gray-50 text-gray-500 border-b border-gray-200">
+              <tr>
+                <th class="p-2 text-left w-6"><input type="checkbox"></th>
+                <th class="p-2 text-left">編號 / 日期</th>
+                <th class="p-2 text-left">摘要</th>
+                <th class="p-2 text-right">金額</th>
+                <th class="p-2 text-center">狀態</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-100">
+              <tr class="bg-blue-50 border-l-4 border-blue-600 cursor-pointer">
+                <td class="p-2"><input type="checkbox"></td>
+                <td class="p-2">
+                  <div class="font-semibold">J20260512-008</div>
+                  <div class="text-gray-500">2026/05/12</div>
+                </td>
+                <td class="p-2">
+                  <div>銷貨收入 - 東方電子</div>
+                  <div class="text-gray-500">SO-26050008 ✨自動</div>
+                </td>
+                <td class="p-2 text-right font-semibold">$ 120,000</td>
+                <td class="p-2 text-center"><span class="bg-orange-100 text-orange-700 px-1.5 py-0.5 rounded">待覆核</span></td>
+              </tr>
+              <tr class="hover:bg-gray-50 cursor-pointer">
+                <td class="p-2"><input type="checkbox"></td>
+                <td class="p-2">
+                  <div class="font-medium">J20260512-007</div>
+                  <div class="text-gray-500">2026/05/12</div>
+                </td>
+                <td class="p-2">
+                  <div>通訊費 - 台灣大哥大</div>
+                  <div class="text-gray-500">發票 #A20260512 ✨自動</div>
+                </td>
+                <td class="p-2 text-right">$ 12,800</td>
+                <td class="p-2 text-center"><span class="bg-green-100 text-green-700 px-1.5 py-0.5 rounded">已過帳</span></td>
+              </tr>
+              <tr class="hover:bg-gray-50 cursor-pointer">
+                <td class="p-2"><input type="checkbox"></td>
+                <td class="p-2">
+                  <div class="font-medium">J20260512-006</div>
+                  <div class="text-gray-500">2026/05/12</div>
+                </td>
+                <td class="p-2">
+                  <div>運費 - 聯邦快遞</div>
+                  <div class="text-gray-500">發票 #FX20260512</div>
+                </td>
+                <td class="p-2 text-right">$ 3,250</td>
+                <td class="p-2 text-center"><span class="bg-green-100 text-green-700 px-1.5 py-0.5 rounded">已過帳</span></td>
+              </tr>
+              <tr class="hover:bg-gray-50 cursor-pointer bg-red-50">
+                <td class="p-2"><input type="checkbox"></td>
+                <td class="p-2">
+                  <div class="font-medium">J20260511-014</div>
+                  <div class="text-gray-500">2026/05/11</div>
+                </td>
+                <td class="p-2">
+                  <div>採購 - 聯華食品</div>
+                  <div class="text-red-600">⚠️ 疑似重複入帳</div>
+                </td>
+                <td class="p-2 text-right">$ 45,200</td>
+                <td class="p-2 text-center"><span class="bg-red-100 text-red-700 px-1.5 py-0.5 rounded">異常</span></td>
+              </tr>
+              <tr class="hover:bg-gray-50 cursor-pointer">
+                <td class="p-2"><input type="checkbox"></td>
+                <td class="p-2">
+                  <div class="font-medium">J20260511-009</div>
+                  <div class="text-gray-500">2026/05/11</div>
+                </td>
+                <td class="p-2">
+                  <div>修繕費 - 欣旺水電</div>
+                  <div class="text-gray-500">發票 #AB12345 ✨自動</div>
+                </td>
+                <td class="p-2 text-right">$ 8,500</td>
+                <td class="p-2 text-center"><span class="bg-orange-100 text-orange-700 px-1.5 py-0.5 rounded">待覆核</span></td>
+              </tr>
+              <tr class="hover:bg-gray-50 cursor-pointer">
+                <td class="p-2"><input type="checkbox"></td>
+                <td class="p-2">
+                  <div class="font-medium">J20260510-022</div>
+                  <div class="text-gray-500">2026/05/10</div>
+                </td>
+                <td class="p-2">
+                  <div>銀行轉帳 - 薪資撥付</div>
+                  <div class="text-gray-500">手動建立</div>
+                </td>
+                <td class="p-2 text-right">$ 1,840,000</td>
+                <td class="p-2 text-center"><span class="bg-green-100 text-green-700 px-1.5 py-0.5 rounded">已過帳</span></td>
+              </tr>
+              <tr class="hover:bg-gray-50 cursor-pointer">
+                <td class="p-2"><input type="checkbox"></td>
+                <td class="p-2">
+                  <div class="font-medium">J20260510-021</div>
+                  <div class="text-gray-500">2026/05/10</div>
+                </td>
+                <td class="p-2">
+                  <div>銷貨收入 - 世豐科技</div>
+                  <div class="text-gray-500">SO-26050003</div>
+                </td>
+                <td class="p-2 text-right">$ 110,000</td>
+                <td class="p-2 text-center"><span class="bg-green-100 text-green-700 px-1.5 py-0.5 rounded">已過帳</span></td>
+              </tr>
+              <tr class="hover:bg-gray-50 cursor-pointer text-gray-400">
+                <td class="p-2"><input type="checkbox"></td>
+                <td class="p-2"><div>J20260510-018</div><div>2026/05/10</div></td>
+                <td class="p-2"><div>沖銷 J20260508-005 (誤帳)</div><div>主管 evan.chen 處理</div></td>
+                <td class="p-2 text-right line-through">$ 5,200</td>
+                <td class="p-2 text-center"><span class="bg-gray-200 text-gray-600 px-1.5 py-0.5 rounded">已沖銷</span></td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="p-2 text-xs text-gray-500 border-t border-gray-100 flex items-center justify-between">
+            <div>第 1-8 筆 / 共 218 筆</div>
+            <div class="flex gap-1">
+              <button class="px-2 py-0.5 border border-gray-300 rounded">‹</button>
+              <button class="px-2 py-0.5 bg-blue-600 text-white rounded">1</button>
+              <button class="px-2 py-0.5 border border-gray-300 rounded">2</button>
+              <button class="px-2 py-0.5 border border-gray-300 rounded">3</button>
+              <button class="px-2 py-0.5 border border-gray-300 rounded">›</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Detail -->
+        <div class="col-span-3 bg-white rounded-lg border border-gray-200">
+
+          <!-- Detail header -->
+          <div class="p-4 border-b border-gray-200 flex items-start justify-between">
+            <div>
+              <div class="flex items-center gap-2">
+                <div class="text-lg font-bold">傳票 J20260512-008</div>
+                <span class="bg-orange-100 text-orange-700 text-xs px-2 py-0.5 rounded">待覆核</span>
+                <span class="ai-pill text-xs px-2 py-0.5 rounded">✨ AI 自動產生</span>
+              </div>
+              <div class="text-xs text-gray-500 mt-1">由 系統 (從訂單 SO-26050008) 建立 · 2026/05/12 09:42 · 提交人：林佳怡</div>
+            </div>
+            <div class="text-right">
+              <div class="text-xs text-gray-500">傳票類型</div>
+              <div class="text-sm font-medium">收入傳票</div>
+            </div>
+          </div>
+
+          <!-- Form header -->
+          <div class="grid grid-cols-3 gap-3 p-4 text-sm border-b border-gray-100 bg-gray-50">
+            <div>
+              <label class="text-xs text-gray-500">傳票日期</label>
+              <input class="w-full mt-0.5 px-2 py-1 border border-gray-300 rounded text-sm bg-white" value="2026-05-12">
+            </div>
+            <div>
+              <label class="text-xs text-gray-500">會計期間</label>
+              <select class="w-full mt-0.5 px-2 py-1 border border-gray-300 rounded text-sm bg-white">
+                <option>2026-05 (進行中)</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-xs text-gray-500">部門</label>
+              <select class="w-full mt-0.5 px-2 py-1 border border-gray-300 rounded text-sm bg-white">
+                <option>業務部</option><option>研發部</option><option>管理部</option>
+              </select>
+            </div>
+            <div class="col-span-3">
+              <label class="text-xs text-gray-500">摘要</label>
+              <input class="w-full mt-0.5 px-2 py-1 border border-gray-300 rounded text-sm bg-white" value="銷貨收入 - 東方電子 - 訂單 SO-26050008">
+            </div>
+          </div>
+
+          <!-- Debit/Credit lines -->
+          <div class="p-4">
+            <div class="flex items-center justify-between mb-2">
+              <div class="text-sm font-semibold">分錄明細</div>
+              <div class="text-xs text-gray-500">借貸雙方需相等</div>
+            </div>
+            <table class="w-full text-xs">
+              <thead class="text-gray-500 border-b border-gray-200">
+                <tr>
+                  <th class="text-left py-1.5 w-6">#</th>
+                  <th class="text-left py-1.5">會計科目</th>
+                  <th class="text-left py-1.5">輔助項目 (客戶/部門)</th>
+                  <th class="text-right py-1.5">借方</th>
+                  <th class="text-right py-1.5">貸方</th>
+                  <th class="w-6"></th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-gray-100">
+                <tr>
+                  <td class="py-2">1</td>
+                  <td class="py-2">
+                    <select class="border border-gray-300 rounded px-1 py-0.5 bg-white w-full text-xs">
+                      <option>1112 應收帳款</option>
+                    </select>
+                  </td>
+                  <td class="py-2">
+                    <select class="border border-gray-300 rounded px-1 py-0.5 bg-white w-full text-xs">
+                      <option>客戶：東方電子</option>
+                    </select>
+                  </td>
+                  <td class="py-2 text-right font-medium">120,000</td>
+                  <td class="py-2 text-right text-gray-300">—</td>
+                  <td class="py-2 text-center text-gray-400 hover:text-red-500 cursor-pointer">×</td>
+                </tr>
+                <tr>
+                  <td class="py-2">2</td>
+                  <td class="py-2">
+                    <select class="border border-gray-300 rounded px-1 py-0.5 bg-white w-full text-xs">
+                      <option>4101 銷貨收入</option>
+                    </select>
+                  </td>
+                  <td class="py-2">
+                    <select class="border border-gray-300 rounded px-1 py-0.5 bg-white w-full text-xs">
+                      <option>產品線：產品 B</option>
+                    </select>
+                  </td>
+                  <td class="py-2 text-right text-gray-300">—</td>
+                  <td class="py-2 text-right font-medium">114,286</td>
+                  <td class="py-2 text-center text-gray-400 hover:text-red-500 cursor-pointer">×</td>
+                </tr>
+                <tr>
+                  <td class="py-2">3</td>
+                  <td class="py-2">
+                    <select class="border border-gray-300 rounded px-1 py-0.5 bg-white w-full text-xs">
+                      <option>2125 銷項稅額</option>
+                    </select>
+                  </td>
+                  <td class="py-2 text-gray-400">—</td>
+                  <td class="py-2 text-right text-gray-300">—</td>
+                  <td class="py-2 text-right font-medium">5,714</td>
+                  <td class="py-2 text-center text-gray-400 hover:text-red-500 cursor-pointer">×</td>
+                </tr>
+              </tbody>
+              <tfoot class="border-t-2 border-gray-300 font-semibold">
+                <tr>
+                  <td colspan="3" class="py-2">合計</td>
+                  <td class="py-2 text-right">120,000</td>
+                  <td class="py-2 text-right">120,000</td>
+                  <td><span class="text-green-600 text-base">✓</span></td>
+                </tr>
+              </tfoot>
+            </table>
+            <button class="mt-2 text-xs text-blue-600 hover:underline">+ 新增一行</button>
+          </div>
+
+          <!-- Attachments -->
+          <div class="p-4 border-t border-gray-100">
+            <div class="text-sm font-semibold mb-2">附件 / 來源憑證</div>
+            <div class="flex gap-2 flex-wrap">
+              <div class="border border-gray-300 rounded p-2 flex items-center gap-2 text-xs">
+                📄 訂單 SO-26050008.pdf
+                <button class="text-gray-400 hover:text-red-500">×</button>
+              </div>
+              <div class="border border-gray-300 rounded p-2 flex items-center gap-2 text-xs">
+                🧾 發票 #AB78901234
+                <button class="text-gray-400 hover:text-red-500">×</button>
+              </div>
+              <button class="border border-dashed border-gray-300 rounded p-2 text-xs text-gray-500 hover:bg-gray-50">＋ 附加檔案</button>
+            </div>
+          </div>
+
+          <!-- Audit trail -->
+          <div class="p-4 border-t border-gray-100">
+            <div class="text-sm font-semibold mb-2">活動紀錄 (Audit Trail)</div>
+            <div class="space-y-2 text-xs">
+              <div class="flex gap-3">
+                <div class="text-gray-400 w-24">05/12 09:42</div>
+                <div>✨ <b>系統</b> 從訂單 SO-26050008 自動產生傳票（AI 信心度 96%）</div>
+              </div>
+              <div class="flex gap-3">
+                <div class="text-gray-400 w-24">05/12 10:15</div>
+                <div>👤 <b>林佳怡</b> 修改摘要、新增「產品線：產品 B」輔助項目</div>
+              </div>
+              <div class="flex gap-3">
+                <div class="text-gray-400 w-24">05/12 10:16</div>
+                <div>👤 <b>林佳怡</b> 提交覆核 → evan.chen</div>
+              </div>
+              <div class="flex gap-3 text-gray-400">
+                <div class="w-24">待處理</div>
+                <div>⏳ 等候 <b>evan.chen</b> 覆核</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action bar -->
+          <div class="p-4 border-t border-gray-200 bg-gray-50 flex items-center justify-between sticky bottom-0">
+            <div class="text-xs text-gray-500">最近修改 5 分鐘前 · 自動儲存草稿</div>
+            <div class="flex gap-2">
+              <button class="border border-red-300 text-red-600 px-3 py-1.5 rounded text-sm">退回修改</button>
+              <button class="border border-gray-300 px-3 py-1.5 rounded text-sm">存草稿</button>
+              <button class="bg-blue-600 text-white px-4 py-1.5 rounded text-sm font-medium">✓ 覆核並過帳</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="wireframe-note mt-6" style="position: static; display: inline-block;">
+        <span class="annot-dot">F</span>傳票管理設計重點：<b>借貸自動平衡檢查</b>、<b>輔助項目分析</b>（客戶/部門/產品線等多維度）、<b>沖銷不刪除（保留 audit trail）</b>、<b>AI 自動傳票需顯式標記來源</b>
+      </div>
+
+    </main>
+  </div>
+</section>
+
+<!-- ===================== Screen 6: Financial Reports ===================== -->
+<section id="screen-report" class="screen">
+  <div class="flex min-h-[800px]">
+
+    <!-- Sidebar -->
+    <aside class="w-56 bg-white border-r border-gray-200 p-3">
+      <div class="px-2 py-3">
+        <button class="w-full flex items-center justify-between gap-2 bg-gray-100 rounded-md px-2 py-1.5">
+          <div class="flex items-center gap-2"><div class="w-6 h-6 rounded bg-blue-600 text-white text-xs flex items-center justify-center font-bold">燁</div><div class="text-sm font-medium">燁達科技 / 2026</div></div>
+          <span class="text-gray-400">▾</span>
+        </button>
+      </div>
+      <nav class="mt-4 space-y-1 text-sm">
+        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer" onclick="showScreen('dashboard')">📊 儀表板</div>
+        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer" onclick="showScreen('invoice')">🧾 發票管理</div>
+        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer" onclick="showScreen('voucher')">📒 傳票管理</div>
+        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer">💰 應收帳款</div>
+        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer">💳 應付帳款</div>
+        <div class="px-3 py-2 rounded bg-blue-50 text-blue-700 font-medium">📈 財務報表</div>
+        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer" onclick="showScreen('ai')">✨ AI 助手</div>
+        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer" onclick="showScreen('settings')">⚙️ 設定</div>
+      </nav>
+    </aside>
+
+    <!-- Report types nav -->
+    <aside class="w-52 bg-gray-50 border-r border-gray-200 p-3">
+      <div class="text-xs text-gray-500 font-semibold mb-2 px-2">三大主表</div>
+      <div class="space-y-1 text-sm">
+        <div class="px-2 py-1.5 rounded bg-white border border-blue-300 text-blue-700 font-medium cursor-pointer">📊 損益表</div>
+        <div class="px-2 py-1.5 rounded hover:bg-white cursor-pointer">📋 資產負債表</div>
+        <div class="px-2 py-1.5 rounded hover:bg-white cursor-pointer">💵 現金流量表</div>
+      </div>
+
+      <div class="text-xs text-gray-500 font-semibold mb-2 px-2 mt-4">明細表</div>
+      <div class="space-y-1 text-sm">
+        <div class="px-2 py-1.5 rounded hover:bg-white cursor-pointer">📓 總分類帳</div>
+        <div class="px-2 py-1.5 rounded hover:bg-white cursor-pointer">🔍 試算表</div>
+        <div class="px-2 py-1.5 rounded hover:bg-white cursor-pointer">📅 應收帳齡</div>
+        <div class="px-2 py-1.5 rounded hover:bg-white cursor-pointer">📅 應付帳齡</div>
+        <div class="px-2 py-1.5 rounded hover:bg-white cursor-pointer">📦 存貨報表</div>
+      </div>
+
+      <div class="text-xs text-gray-500 font-semibold mb-2 px-2 mt-4">稅務</div>
+      <div class="space-y-1 text-sm">
+        <div class="px-2 py-1.5 rounded hover:bg-white cursor-pointer">📝 401 表</div>
+        <div class="px-2 py-1.5 rounded hover:bg-white cursor-pointer">📝 各類所得扣繳</div>
+      </div>
+
+      <div class="text-xs text-gray-500 font-semibold mb-2 px-2 mt-4">自訂</div>
+      <div class="space-y-1 text-sm">
+        <div class="px-2 py-1.5 rounded hover:bg-white cursor-pointer">⭐ 我的儀表板</div>
+        <div class="px-2 py-1.5 rounded hover:bg-white cursor-pointer">⭐ 業務主管月報</div>
+        <button class="px-2 py-1.5 text-xs text-blue-600 hover:underline">+ 建立自訂報表</button>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="flex-1 p-6 bg-gray-50 overflow-x-auto">
+
+      <!-- Header -->
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <div class="text-2xl font-bold">損益表 (Income Statement)</div>
+          <div class="text-sm text-gray-500">遵循 IFRS / 中小企業適用會計準則</div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button class="border border-gray-300 bg-white px-3 py-1.5 rounded text-sm">⇣ Excel</button>
+          <button class="border border-gray-300 bg-white px-3 py-1.5 rounded text-sm">⇣ PDF</button>
+          <button class="border border-gray-300 bg-white px-3 py-1.5 rounded text-sm">📧 排程寄送</button>
+          <button class="bg-blue-600 text-white px-3 py-1.5 rounded text-sm">📌 釘到我的儀表板</button>
+        </div>
+      </div>
+
+      <!-- Filter bar -->
+      <div class="bg-white border border-gray-200 rounded-lg p-3 mb-4 flex items-center gap-3 text-sm flex-wrap">
+        <div>
+          <label class="text-xs text-gray-500">期間</label>
+          <select class="ml-1 border border-gray-300 rounded px-2 py-1 text-sm">
+            <option>2026 年 5 月 (1~13 日)</option>
+            <option>2026 年 5 月</option>
+            <option>2026 Q2</option>
+            <option>2026 累計</option>
+            <option>自訂...</option>
+          </select>
+        </div>
+        <div>
+          <label class="text-xs text-gray-500">比較</label>
+          <select class="ml-1 border border-gray-300 rounded px-2 py-1 text-sm">
+            <option>vs. 去年同期</option>
+            <option>vs. 上一期</option>
+            <option>vs. 預算</option>
+            <option>不比較</option>
+          </select>
+        </div>
+        <div>
+          <label class="text-xs text-gray-500">維度</label>
+          <select class="ml-1 border border-gray-300 rounded px-2 py-1 text-sm">
+            <option>全公司</option>
+            <option>依部門</option>
+            <option>依產品線</option>
+            <option>依專案</option>
+          </select>
+        </div>
+        <div>
+          <label class="text-xs text-gray-500">公司</label>
+          <select class="ml-1 border border-gray-300 rounded px-2 py-1 text-sm">
+            <option>燁達科技</option>
+            <option>燁達貿易</option>
+            <option>合併報表</option>
+          </select>
+        </div>
+        <button class="ml-auto text-xs ai-pill px-3 py-1.5 rounded">✨ 請 AI 解讀此報表</button>
+      </div>
+
+      <!-- Report split: main report + insights -->
+      <div class="grid grid-cols-4 gap-4">
+
+        <!-- Report area -->
+        <div class="col-span-3 bg-white rounded-lg border border-gray-200">
+          <table class="w-full text-sm">
+            <thead class="bg-gray-50 border-b border-gray-200 text-xs">
+              <tr>
+                <th class="text-left p-3 w-1/2">會計科目</th>
+                <th class="text-right p-3">本期金額</th>
+                <th class="text-right p-3">%</th>
+                <th class="text-right p-3">去年同期</th>
+                <th class="text-right p-3">差異</th>
+                <th class="text-right p-3">差異%</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-100">
+              <!-- Section: Revenue -->
+              <tr class="bg-blue-50 font-semibold">
+                <td class="p-2.5 cursor-pointer">▼ 4000 營業收入</td>
+                <td class="p-2.5 text-right">3,820,500</td>
+                <td class="p-2.5 text-right">100.0%</td>
+                <td class="p-2.5 text-right text-gray-600">3,210,000</td>
+                <td class="p-2.5 text-right text-green-600">+610,500</td>
+                <td class="p-2.5 text-right text-green-600">+19.0%</td>
+              </tr>
+              <tr class="hover:bg-gray-50">
+                <td class="p-2.5 pl-8 text-gray-600">　4101 銷貨收入 - 產品 A</td>
+                <td class="p-2.5 text-right">2,180,000</td>
+                <td class="p-2.5 text-right text-gray-500">57.1%</td>
+                <td class="p-2.5 text-right text-gray-500">1,650,000</td>
+                <td class="p-2.5 text-right text-green-600">+530,000</td>
+                <td class="p-2.5 text-right text-green-600">+32.1%</td>
+              </tr>
+              <tr class="hover:bg-gray-50">
+                <td class="p-2.5 pl-8 text-gray-600">　4102 銷貨收入 - 產品 B</td>
+                <td class="p-2.5 text-right">1,420,500</td>
+                <td class="p-2.5 text-right text-gray-500">37.2%</td>
+                <td class="p-2.5 text-right text-gray-500">1,380,000</td>
+                <td class="p-2.5 text-right text-green-600">+40,500</td>
+                <td class="p-2.5 text-right text-green-600">+2.9%</td>
+              </tr>
+              <tr class="hover:bg-gray-50">
+                <td class="p-2.5 pl-8 text-gray-600">　4200 勞務收入</td>
+                <td class="p-2.5 text-right">220,000</td>
+                <td class="p-2.5 text-right text-gray-500">5.8%</td>
+                <td class="p-2.5 text-right text-gray-500">180,000</td>
+                <td class="p-2.5 text-right text-green-600">+40,000</td>
+                <td class="p-2.5 text-right text-green-600">+22.2%</td>
+              </tr>
+
+              <!-- Section: COGS -->
+              <tr class="bg-orange-50 font-semibold">
+                <td class="p-2.5 cursor-pointer">▼ 5000 營業成本</td>
+                <td class="p-2.5 text-right">(2,034,800)</td>
+                <td class="p-2.5 text-right">53.3%</td>
+                <td class="p-2.5 text-right text-gray-600">(1,887,500)</td>
+                <td class="p-2.5 text-right text-red-600">+147,300</td>
+                <td class="p-2.5 text-right text-red-600">+7.8%</td>
+              </tr>
+              <tr class="hover:bg-gray-50">
+                <td class="p-2.5 pl-8 text-gray-600">　5101 銷貨成本 - 產品 A</td>
+                <td class="p-2.5 text-right">(1,155,400)</td>
+                <td class="p-2.5 text-right text-gray-500">30.2%</td>
+                <td class="p-2.5 text-right text-gray-500">(950,000)</td>
+                <td class="p-2.5 text-right text-red-600">+205,400</td>
+                <td class="p-2.5 text-right text-red-600">+21.6%</td>
+              </tr>
+              <tr class="hover:bg-gray-50">
+                <td class="p-2.5 pl-8 text-gray-600">　5102 銷貨成本 - 產品 B</td>
+                <td class="p-2.5 text-right">(879,400)</td>
+                <td class="p-2.5 text-right text-gray-500">23.0%</td>
+                <td class="p-2.5 text-right text-gray-500">(937,500)</td>
+                <td class="p-2.5 text-right text-green-600">-58,100</td>
+                <td class="p-2.5 text-right text-green-600">-6.2%</td>
+              </tr>
+
+              <!-- Gross profit -->
+              <tr class="bg-blue-100 font-bold border-t-2 border-blue-200">
+                <td class="p-2.5">營業毛利</td>
+                <td class="p-2.5 text-right">1,785,700</td>
+                <td class="p-2.5 text-right">46.7%</td>
+                <td class="p-2.5 text-right">1,322,500</td>
+                <td class="p-2.5 text-right text-green-600">+463,200</td>
+                <td class="p-2.5 text-right text-green-600">+35.0%</td>
+              </tr>
+
+              <!-- Operating expenses -->
+              <tr class="bg-orange-50 font-semibold">
+                <td class="p-2.5 cursor-pointer">▶ 6000 營業費用</td>
+                <td class="p-2.5 text-right">(942,300)</td>
+                <td class="p-2.5 text-right">24.7%</td>
+                <td class="p-2.5 text-right text-gray-600">(815,000)</td>
+                <td class="p-2.5 text-right text-red-600">+127,300</td>
+                <td class="p-2.5 text-right text-red-600">+15.6%</td>
+              </tr>
+
+              <!-- Operating income -->
+              <tr class="bg-blue-100 font-bold border-t-2 border-blue-200">
+                <td class="p-2.5">營業淨利</td>
+                <td class="p-2.5 text-right">843,400</td>
+                <td class="p-2.5 text-right">22.1%</td>
+                <td class="p-2.5 text-right">507,500</td>
+                <td class="p-2.5 text-right text-green-600">+335,900</td>
+                <td class="p-2.5 text-right text-green-600">+66.2%</td>
+              </tr>
+
+              <!-- Non-operating -->
+              <tr class="hover:bg-gray-50">
+                <td class="p-2.5 cursor-pointer">▶ 7000 營業外收入及費用</td>
+                <td class="p-2.5 text-right">28,200</td>
+                <td class="p-2.5 text-right text-gray-500">0.7%</td>
+                <td class="p-2.5 text-right text-gray-500">15,800</td>
+                <td class="p-2.5 text-right text-green-600">+12,400</td>
+                <td class="p-2.5 text-right text-green-600">+78.5%</td>
+              </tr>
+
+              <!-- Tax -->
+              <tr class="hover:bg-gray-50">
+                <td class="p-2.5">所得稅費用 (預估)</td>
+                <td class="p-2.5 text-right">(174,320)</td>
+                <td class="p-2.5 text-right text-gray-500">4.6%</td>
+                <td class="p-2.5 text-right text-gray-500">(104,660)</td>
+                <td class="p-2.5 text-right text-red-600">+69,660</td>
+                <td class="p-2.5 text-right text-red-600">+66.6%</td>
+              </tr>
+
+              <!-- Net income -->
+              <tr class="bg-green-100 font-bold border-t-2 border-green-300 text-base">
+                <td class="p-3">本期淨利</td>
+                <td class="p-3 text-right">697,280</td>
+                <td class="p-3 text-right">18.3%</td>
+                <td class="p-3 text-right">418,640</td>
+                <td class="p-3 text-right text-green-700">+278,640</td>
+                <td class="p-3 text-right text-green-700">+66.6%</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="p-3 border-t border-gray-200 text-xs text-gray-500 flex items-center justify-between">
+            <div>單位：新台幣元 · 資料截至 2026/05/13 09:00 · 含未過帳：否</div>
+            <div>點任一科目可下鑽到對應傳票</div>
+          </div>
+        </div>
+
+        <!-- AI Insights panel -->
+        <div class="bg-white rounded-lg border border-purple-200 p-4">
+          <div class="flex items-center gap-2 mb-3">
+            <div class="w-7 h-7 rounded-lg ai-pill flex items-center justify-center">✨</div>
+            <div class="font-semibold text-sm">AI 重點解讀</div>
+          </div>
+
+          <div class="text-xs space-y-3 leading-relaxed">
+            <div class="bg-green-50 border border-green-200 rounded p-2.5">
+              <div class="font-semibold text-green-800 mb-1">📈 表現亮點</div>
+              <div>淨利同期成長 66.6%，主因產品 A 銷貨增加 32% 且銷售成本下降 6.2%（B 線）。</div>
+            </div>
+
+            <div class="bg-orange-50 border border-orange-200 rounded p-2.5">
+              <div class="font-semibold text-orange-800 mb-1">⚠️ 需要注意</div>
+              <div>產品 A 成本上升 21.6%，超過營收成長率 32.1% 的下半部。可能原因：原物料、外包工資、生產規模未經濟。</div>
+              <a class="text-blue-600 underline mt-1 inline-block">→ 下鑽分析</a>
+            </div>
+
+            <div class="bg-blue-50 border border-blue-200 rounded p-2.5">
+              <div class="font-semibold text-blue-800 mb-1">💡 建議</div>
+              <div>毛利率 46.7%，高於同業中位數 (38%)。可進一步分析 B 線是否值得擴大產能。</div>
+            </div>
+          </div>
+
+          <div class="border-t border-gray-200 mt-3 pt-3">
+            <div class="text-xs font-semibold mb-2">追問 AI</div>
+            <div class="space-y-1.5 text-xs">
+              <button class="w-full text-left p-2 border border-gray-200 rounded hover:bg-gray-50">為何產品 A 成本上升？</button>
+              <button class="w-full text-left p-2 border border-gray-200 rounded hover:bg-gray-50">比較 Q1 vs Q2 趨勢</button>
+              <button class="w-full text-left p-2 border border-gray-200 rounded hover:bg-gray-50">預測 6 月損益</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="wireframe-note mt-6" style="position: static; display: inline-block;">
+        <span class="annot-dot">G</span>報表設計重點：<b>所有金額可下鑽到傳票</b>、<b>支援多維度切片</b>（部門/產品線/專案）、<b>AI 解讀面板</b>強化中小企業老闆「看得懂」的訴求、<b>排程寄送</b>支援自動週報
+      </div>
+
+    </main>
+  </div>
+</section>
+
+<!-- ===================== Screen 7: Settings ===================== -->
+<section id="screen-settings" class="screen">
+  <div class="flex min-h-[800px]">
+
+    <!-- Sidebar -->
+    <aside class="w-56 bg-white border-r border-gray-200 p-3">
+      <div class="px-2 py-3">
+        <button class="w-full flex items-center justify-between gap-2 bg-gray-100 rounded-md px-2 py-1.5">
+          <div class="flex items-center gap-2"><div class="w-6 h-6 rounded bg-blue-600 text-white text-xs flex items-center justify-center font-bold">燁</div><div class="text-sm font-medium">燁達科技 / 2026</div></div>
+          <span class="text-gray-400">▾</span>
+        </button>
+      </div>
+      <nav class="mt-4 space-y-1 text-sm">
+        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer" onclick="showScreen('dashboard')">📊 儀表板</div>
+        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer" onclick="showScreen('invoice')">🧾 發票管理</div>
+        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer" onclick="showScreen('voucher')">📒 傳票管理</div>
+        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer">💰 應收帳款</div>
+        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer">💳 應付帳款</div>
+        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer" onclick="showScreen('report')">📈 財務報表</div>
+        <div class="px-3 py-2 rounded hover:bg-gray-100 cursor-pointer" onclick="showScreen('ai')">✨ AI 助手</div>
+        <div class="px-3 py-2 rounded bg-blue-50 text-blue-700 font-medium">⚙️ 設定</div>
+      </nav>
+    </aside>
+
+    <!-- Settings nav -->
+    <aside class="w-56 bg-gray-50 border-r border-gray-200 p-3">
+      <div class="text-xs text-gray-500 font-semibold mb-2 px-2">公司</div>
+      <div class="space-y-0.5 text-sm">
+        <div class="px-2 py-1.5 rounded hover:bg-white cursor-pointer">🏢 公司資訊</div>
+        <div class="px-2 py-1.5 rounded hover:bg-white cursor-pointer">📅 會計年度</div>
+        <div class="px-2 py-1.5 rounded hover:bg-white cursor-pointer">📚 會計科目表</div>
+        <div class="px-2 py-1.5 rounded hover:bg-white cursor-pointer">🗂 輔助項目</div>
+      </div>
+
+      <div class="text-xs text-gray-500 font-semibold mb-2 px-2 mt-4">人員與權限</div>
+      <div class="space-y-0.5 text-sm">
+        <div class="px-2 py-1.5 rounded bg-white border border-blue-300 text-blue-700 font-medium cursor-pointer">👥 使用者與角色</div>
+        <div class="px-2 py-1.5 rounded hover:bg-white cursor-pointer">🔐 角色權限定義</div>
+        <div class="px-2 py-1.5 rounded hover:bg-white cursor-pointer">🛡️ 登入與安全 (SSO/2FA)</div>
+        <div class="px-2 py-1.5 rounded hover:bg-white cursor-pointer">📋 稽核日誌</div>
+      </div>
+
+      <div class="text-xs text-gray-500 font-semibold mb-2 px-2 mt-4">整合</div>
+      <div class="space-y-0.5 text-sm">
+        <div class="px-2 py-1.5 rounded hover:bg-white cursor-pointer">🏛️ 財政部電子發票</div>
+        <div class="px-2 py-1.5 rounded hover:bg-white cursor-pointer">🏦 銀行 (網銀)</div>
+        <div class="px-2 py-1.5 rounded hover:bg-white cursor-pointer">🔄 ERP / POS</div>
+        <div class="px-2 py-1.5 rounded hover:bg-white cursor-pointer">📧 通知 (Email/Line)</div>
+        <div class="px-2 py-1.5 rounded hover:bg-white cursor-pointer">🔌 API 與 Webhook</div>
+      </div>
+
+      <div class="text-xs text-gray-500 font-semibold mb-2 px-2 mt-4">AI 與工作流</div>
+      <div class="space-y-0.5 text-sm">
+        <div class="px-2 py-1.5 rounded hover:bg-white cursor-pointer">✨ AI 分錄偏好</div>
+        <div class="px-2 py-1.5 rounded hover:bg-white cursor-pointer">⚙️ 簽核流程</div>
+        <div class="px-2 py-1.5 rounded hover:bg-white cursor-pointer">📐 自動化規則</div>
+      </div>
+
+      <div class="text-xs text-gray-500 font-semibold mb-2 px-2 mt-4">帳號</div>
+      <div class="space-y-0.5 text-sm">
+        <div class="px-2 py-1.5 rounded hover:bg-white cursor-pointer">💳 訂閱與計費</div>
+        <div class="px-2 py-1.5 rounded hover:bg-white cursor-pointer">📦 使用量</div>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="flex-1 p-6 bg-gray-50">
+
+      <!-- Header -->
+      <div class="mb-4">
+        <div class="text-xs text-gray-500">設定 / 人員與權限</div>
+        <div class="flex items-center justify-between mt-1">
+          <div>
+            <div class="text-2xl font-bold">使用者與角色</div>
+            <div class="text-sm text-gray-500">管理「燁達科技」公司內的使用者、角色與權限</div>
+          </div>
+          <div class="flex gap-2">
+            <button class="border border-gray-300 bg-white px-3 py-1.5 rounded text-sm">⇣ 匯出名單</button>
+            <button class="bg-blue-600 text-white px-3 py-1.5 rounded text-sm">＋ 邀請使用者</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="grid grid-cols-4 gap-3 mb-4">
+        <div class="bg-white border border-gray-200 rounded-lg p-3">
+          <div class="text-xs text-gray-500">總人數</div>
+          <div class="text-xl font-bold mt-0.5">12 / 15</div>
+          <div class="text-xs text-gray-500">目前方案上限 15 人</div>
+        </div>
+        <div class="bg-white border border-gray-200 rounded-lg p-3">
+          <div class="text-xs text-gray-500">啟用中</div>
+          <div class="text-xl font-bold mt-0.5 text-green-600">10</div>
+        </div>
+        <div class="bg-white border border-gray-200 rounded-lg p-3">
+          <div class="text-xs text-gray-500">等待加入</div>
+          <div class="text-xl font-bold mt-0.5 text-orange-600">2</div>
+          <div class="text-xs text-gray-500">邀請已寄出</div>
+        </div>
+        <div class="bg-white border border-gray-200 rounded-lg p-3">
+          <div class="text-xs text-gray-500">已停用</div>
+          <div class="text-xl font-bold mt-0.5 text-gray-400">3</div>
+        </div>
+      </div>
+
+      <!-- Filter -->
+      <div class="bg-white border border-gray-200 rounded-lg p-3 mb-4 flex items-center gap-2 text-sm">
+        <input class="flex-1 border border-gray-300 rounded px-2 py-1 text-sm" placeholder="🔍 搜尋姓名、Email、部門...">
+        <select class="border border-gray-300 rounded px-2 py-1 text-xs">
+          <option>角色：全部</option>
+          <option>管理員</option>
+          <option>會計主管</option>
+          <option>記帳員</option>
+          <option>檢視者</option>
+        </select>
+        <select class="border border-gray-300 rounded px-2 py-1 text-xs">
+          <option>狀態：全部</option>
+          <option>啟用中</option>
+          <option>等待加入</option>
+          <option>已停用</option>
+        </select>
+      </div>
+
+      <!-- User table -->
+      <div class="bg-white rounded-lg border border-gray-200 mb-6">
+        <table class="w-full text-sm">
+          <thead class="bg-gray-50 border-b border-gray-200 text-xs text-gray-500">
+            <tr>
+              <th class="text-left p-3"><input type="checkbox"></th>
+              <th class="text-left p-3">使用者</th>
+              <th class="text-left p-3">角色</th>
+              <th class="text-left p-3">部門</th>
+              <th class="text-left p-3">資料範圍</th>
+              <th class="text-left p-3">最近登入</th>
+              <th class="text-left p-3">狀態</th>
+              <th class="text-center p-3 w-8"></th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-100">
+            <tr class="hover:bg-gray-50">
+              <td class="p-3"><input type="checkbox"></td>
+              <td class="p-3">
+                <div class="flex items-center gap-2">
+                  <div class="w-8 h-8 rounded-full bg-blue-200 text-blue-700 flex items-center justify-center text-xs font-bold">E</div>
+                  <div>
+                    <div class="font-medium">陳奕宏 (你)</div>
+                    <div class="text-xs text-gray-500">evan.chen@sanchoenergy.com</div>
+                  </div>
+                </div>
+              </td>
+              <td class="p-3"><span class="bg-purple-100 text-purple-700 text-xs px-2 py-0.5 rounded">管理員</span></td>
+              <td class="p-3">財務部</td>
+              <td class="p-3 text-xs text-gray-600">全部資料</td>
+              <td class="p-3 text-xs text-gray-500">剛剛</td>
+              <td class="p-3"><span class="bg-green-100 text-green-700 text-xs px-2 py-0.5 rounded">啟用中</span></td>
+              <td class="p-3 text-center text-gray-400 hover:text-gray-700 cursor-pointer">⋯</td>
+            </tr>
+            <tr class="hover:bg-gray-50">
+              <td class="p-3"><input type="checkbox"></td>
+              <td class="p-3">
+                <div class="flex items-center gap-2">
+                  <div class="w-8 h-8 rounded-full bg-pink-200 text-pink-700 flex items-center justify-center text-xs font-bold">林</div>
+                  <div>
+                    <div class="font-medium">林佳怡</div>
+                    <div class="text-xs text-gray-500">jiayi.lin@sanchoenergy.com</div>
+                  </div>
+                </div>
+              </td>
+              <td class="p-3"><span class="bg-blue-100 text-blue-700 text-xs px-2 py-0.5 rounded">會計主管</span></td>
+              <td class="p-3">財務部</td>
+              <td class="p-3 text-xs text-gray-600">全部資料</td>
+              <td class="p-3 text-xs text-gray-500">2 小時前</td>
+              <td class="p-3"><span class="bg-green-100 text-green-700 text-xs px-2 py-0.5 rounded">啟用中</span></td>
+              <td class="p-3 text-center text-gray-400 hover:text-gray-700 cursor-pointer">⋯</td>
+            </tr>
+            <tr class="hover:bg-gray-50">
+              <td class="p-3"><input type="checkbox"></td>
+              <td class="p-3">
+                <div class="flex items-center gap-2">
+                  <div class="w-8 h-8 rounded-full bg-yellow-200 text-yellow-700 flex items-center justify-center text-xs font-bold">王</div>
+                  <div>
+                    <div class="font-medium">王志明</div>
+                    <div class="text-xs text-gray-500">wang.zm@sanchoenergy.com</div>
+                  </div>
+                </div>
+              </td>
+              <td class="p-3"><span class="bg-gray-100 text-gray-700 text-xs px-2 py-0.5 rounded">記帳員</span></td>
+              <td class="p-3">財務部</td>
+              <td class="p-3 text-xs text-gray-600">僅應付帳款</td>
+              <td class="p-3 text-xs text-gray-500">昨天</td>
+              <td class="p-3"><span class="bg-green-100 text-green-700 text-xs px-2 py-0.5 rounded">啟用中</span></td>
+              <td class="p-3 text-center text-gray-400 hover:text-gray-700 cursor-pointer">⋯</td>
+            </tr>
+            <tr class="hover:bg-gray-50">
+              <td class="p-3"><input type="checkbox"></td>
+              <td class="p-3">
+                <div class="flex items-center gap-2">
+                  <div class="w-8 h-8 rounded-full bg-green-200 text-green-700 flex items-center justify-center text-xs font-bold">張</div>
+                  <div>
+                    <div class="font-medium">張怡君 (外部會計師)</div>
+                    <div class="text-xs text-gray-500">tina@cpa-firm.com.tw</div>
+                  </div>
+                </div>
+              </td>
+              <td class="p-3"><span class="bg-yellow-100 text-yellow-700 text-xs px-2 py-0.5 rounded">外部稽核</span></td>
+              <td class="p-3 text-gray-400">—</td>
+              <td class="p-3 text-xs text-gray-600">僅讀 2025 年度</td>
+              <td class="p-3 text-xs text-gray-500">3 天前</td>
+              <td class="p-3"><span class="bg-green-100 text-green-700 text-xs px-2 py-0.5 rounded">啟用中</span></td>
+              <td class="p-3 text-center text-gray-400 hover:text-gray-700 cursor-pointer">⋯</td>
+            </tr>
+            <tr class="hover:bg-gray-50">
+              <td class="p-3"><input type="checkbox"></td>
+              <td class="p-3">
+                <div class="flex items-center gap-2">
+                  <div class="w-8 h-8 rounded-full bg-orange-200 text-orange-700 flex items-center justify-center text-xs font-bold">李</div>
+                  <div>
+                    <div class="font-medium">李建華 (老闆)</div>
+                    <div class="text-xs text-gray-500">ceo@sanchoenergy.com</div>
+                  </div>
+                </div>
+              </td>
+              <td class="p-3"><span class="bg-indigo-100 text-indigo-700 text-xs px-2 py-0.5 rounded">老闆</span></td>
+              <td class="p-3">經營層</td>
+              <td class="p-3 text-xs text-gray-600">全部資料 (唯讀)</td>
+              <td class="p-3 text-xs text-gray-500">1 週前</td>
+              <td class="p-3"><span class="bg-green-100 text-green-700 text-xs px-2 py-0.5 rounded">啟用中</span></td>
+              <td class="p-3 text-center text-gray-400 hover:text-gray-700 cursor-pointer">⋯</td>
+            </tr>
+            <tr class="hover:bg-gray-50 text-gray-400">
+              <td class="p-3"><input type="checkbox"></td>
+              <td class="p-3">
+                <div class="flex items-center gap-2">
+                  <div class="w-8 h-8 rounded-full bg-gray-200 text-gray-500 flex items-center justify-center text-xs font-bold">陳</div>
+                  <div>
+                    <div class="font-medium">陳小美</div>
+                    <div class="text-xs">mei.chen@sanchoenergy.com</div>
+                  </div>
+                </div>
+              </td>
+              <td class="p-3"><span class="bg-gray-100 text-gray-500 text-xs px-2 py-0.5 rounded">記帳員</span></td>
+              <td class="p-3">財務部</td>
+              <td class="p-3 text-xs">所有發票</td>
+              <td class="p-3 text-xs">邀請寄出 2 天前</td>
+              <td class="p-3"><span class="bg-orange-100 text-orange-700 text-xs px-2 py-0.5 rounded">等待加入</span></td>
+              <td class="p-3 text-center hover:text-gray-700 cursor-pointer">⋯</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Role matrix preview -->
+      <div class="bg-white rounded-lg border border-gray-200 p-4 mb-4">
+        <div class="flex items-center justify-between mb-3">
+          <div>
+            <div class="font-semibold text-sm">角色權限矩陣 (預覽)</div>
+            <div class="text-xs text-gray-500">點下方角色名稱可前往「角色權限定義」頁編輯</div>
+          </div>
+          <button class="text-xs text-blue-600 hover:underline">→ 編輯角色</button>
+        </div>
+        <table class="w-full text-xs">
+          <thead class="bg-gray-50 text-gray-500 border-b border-gray-200">
+            <tr>
+              <th class="text-left p-2">權限項目</th>
+              <th class="text-center p-2">老闆</th>
+              <th class="text-center p-2">管理員</th>
+              <th class="text-center p-2">會計主管</th>
+              <th class="text-center p-2">記帳員</th>
+              <th class="text-center p-2">外部稽核</th>
+              <th class="text-center p-2">檢視者</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-100">
+            <tr><td class="p-2">建立傳票</td><td class="text-center">－</td><td class="text-center text-green-600">✓</td><td class="text-center text-green-600">✓</td><td class="text-center text-green-600">✓</td><td class="text-center">－</td><td class="text-center">－</td></tr>
+            <tr><td class="p-2">覆核傳票</td><td class="text-center">－</td><td class="text-center text-green-600">✓</td><td class="text-center text-green-600">✓</td><td class="text-center">－</td><td class="text-center">－</td><td class="text-center">－</td></tr>
+            <tr><td class="p-2">過帳 / 結帳</td><td class="text-center">－</td><td class="text-center text-green-600">✓</td><td class="text-center text-green-600">✓</td><td class="text-center">－</td><td class="text-center">－</td><td class="text-center">－</td></tr>
+            <tr><td class="p-2">沖銷已過帳傳票</td><td class="text-center">－</td><td class="text-center text-green-600">✓</td><td class="text-center text-orange-600">需簽核</td><td class="text-center">－</td><td class="text-center">－</td><td class="text-center">－</td></tr>
+            <tr><td class="p-2">查看財務報表</td><td class="text-center text-green-600">✓</td><td class="text-center text-green-600">✓</td><td class="text-center text-green-600">✓</td><td class="text-center text-orange-600">部分</td><td class="text-center text-green-600">✓</td><td class="text-center text-green-600">✓</td></tr>
+            <tr><td class="p-2">查看薪資資料</td><td class="text-center text-green-600">✓</td><td class="text-center text-green-600">✓</td><td class="text-center">－</td><td class="text-center">－</td><td class="text-center">－</td><td class="text-center">－</td></tr>
+            <tr><td class="p-2">使用 AI 助手</td><td class="text-center text-green-600">✓</td><td class="text-center text-green-600">✓</td><td class="text-center text-green-600">✓</td><td class="text-center text-orange-600">受限</td><td class="text-center">－</td><td class="text-center">－</td></tr>
+            <tr><td class="p-2">管理使用者</td><td class="text-center">－</td><td class="text-center text-green-600">✓</td><td class="text-center">－</td><td class="text-center">－</td><td class="text-center">－</td><td class="text-center">－</td></tr>
+            <tr><td class="p-2">變更訂閱方案</td><td class="text-center">－</td><td class="text-center text-green-600">✓</td><td class="text-center">－</td><td class="text-center">－</td><td class="text-center">－</td><td class="text-center">－</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Integration status (small preview, since most B2B users want to see this fast) -->
+      <div class="bg-white rounded-lg border border-gray-200 p-4">
+        <div class="flex items-center justify-between mb-3">
+          <div>
+            <div class="font-semibold text-sm">整合狀態總覽</div>
+            <div class="text-xs text-gray-500">點任一項目進入詳細設定</div>
+          </div>
+          <a class="text-xs text-blue-600 hover:underline">→ 整合設定</a>
+        </div>
+        <div class="grid grid-cols-4 gap-3 text-sm">
+          <div class="border border-gray-200 rounded p-3">
+            <div class="flex items-center justify-between">
+              <div class="font-medium">🏛️ 財政部電子發票</div>
+              <span class="bg-green-100 text-green-700 text-xs px-1.5 py-0.5 rounded">已連線</span>
+            </div>
+            <div class="text-xs text-gray-500 mt-1">最後同步 5 分鐘前</div>
+          </div>
+          <div class="border border-gray-200 rounded p-3">
+            <div class="flex items-center justify-between">
+              <div class="font-medium">🏦 玉山銀行</div>
+              <span class="bg-green-100 text-green-700 text-xs px-1.5 py-0.5 rounded">已連線</span>
+            </div>
+            <div class="text-xs text-gray-500 mt-1">3 個帳戶 · 每日同步</div>
+          </div>
+          <div class="border border-gray-200 rounded p-3">
+            <div class="flex items-center justify-between">
+              <div class="font-medium">🔄 鼎新 ERP</div>
+              <span class="bg-orange-100 text-orange-700 text-xs px-1.5 py-0.5 rounded">待設定</span>
+            </div>
+            <div class="text-xs text-gray-500 mt-1">需 IT 提供 API 金鑰</div>
+          </div>
+          <div class="border border-gray-200 rounded p-3">
+            <div class="flex items-center justify-between">
+              <div class="font-medium">📧 Line Notify</div>
+              <span class="bg-gray-100 text-gray-600 text-xs px-1.5 py-0.5 rounded">未啟用</span>
+            </div>
+            <div class="text-xs text-gray-500 mt-1">推播逾期提醒</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="wireframe-note mt-6" style="position: static; display: inline-block;">
+        <span class="annot-dot">H</span>設定模組設計重點：<b>RBAC 角色矩陣</b>支援老闆/管理員/會計主管/記帳員/外部稽核/檢視者六種預設角色；<b>外部會計師可被設定為跨年度唯讀</b>；<b>整合中台</b>狀態一目了然
+      </div>
+
+    </main>
+  </div>
+</section>
+
+<!-- ============= Footer annotations summary ============= -->
+<footer class="bg-gray-900 text-gray-300 px-6 py-6 text-xs">
+  <div class="max-w-6xl mx-auto">
+    <div class="font-semibold text-white mb-3">設計註記彙整 (Design Annotations)</div>
+    <div class="grid grid-cols-4 gap-4">
+      <div><span class="annot-dot">A</span>SSO 三方整合：Google / Microsoft / 自然人憑證</div>
+      <div><span class="annot-dot">B</span>多租戶切換：User ↔ Tenant 多對多</div>
+      <div><span class="annot-dot">C</span>KPI 卡可下鑽，待辦由 AI + 系統共產</div>
+      <div><span class="annot-dot">D</span>OCR 欄位級信心度 + 客戶修正回饋微調</div>
+      <div><span class="annot-dot">E</span>AI 答案需附資料來源與權限範圍</div>
+      <div><span class="annot-dot">F</span>傳票借貸自動平衡、多維輔助項目、沖銷不刪除</div>
+      <div><span class="annot-dot">G</span>報表可下鑽、多維切片、AI 解讀面板、排程寄送</div>
+      <div><span class="annot-dot">H</span>RBAC 6 預設角色、外部會計師唯讀、整合中台</div>
+    </div>
+    <div class="mt-4 text-gray-500">Sancho AI Suite · AccountingAI Module · Wireframe v1.1 · for internal review only</div>
+  </div>
+</footer>
+
+<script>
+function showScreen(name) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('screen-' + name).classList.add('active');
+  document.querySelectorAll('[id^=tab-]').forEach(t => t.classList.remove('tab-active'));
+  document.getElementById('tab-' + name).classList.add('tab-active');
+  window.scrollTo(0, 0);
+}
+</script>
+
+</body>
+</html>
